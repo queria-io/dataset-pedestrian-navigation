@@ -23,3 +23,4 @@ uv run --with tabledoc==0.10.0 tabledoc validate --strict
 ```
 
 列の名前と説明は `models/*/mart/*.tabledoc.yml` にあります。仕様の列名との対応は各列の説明に書きます。
+- 写真の画像の ZIP は別のホスト（ckan-resource.hokonavi.go.jp）にある。そのホストに届かないときは警告を出して画像だけ取り込まず、ほかのテーブルは作る。画像がある地域で、`image_path` が ZIP の中に無い写真があると `tests/photos_have_asset.sql` が失敗する
