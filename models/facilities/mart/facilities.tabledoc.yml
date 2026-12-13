@@ -1,0 +1,207 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: バリアフリー施設
+  en: Barrier-free facilities
+description:
+  ja: |-
+    バリアフリー情報を持つ施設です。1 行が 1 施設で、名称・所在地・位置・施設の種別と、エレベーター・トイレ・駐車場・避難場所などの設備の有無を持ちます。
+
+    - 設備の有無の列（has_ で始まる列）は、true が有、false が無、NULL は未記入です
+    - 東京都の施設には、男女別のトイレの設備（has_male_・has_female_・has_unisex_ で始まる列）があります。ほかの自治体の施設では NULL です
+    - 設備ごとの詳しい情報は、toilets・elevators・entrances・parking_spaces・nursing_rooms にあります
+  en: |-
+    Facilities with barrier-free information. Each row is one facility, with its name, address, position and type, and whether it has equipment such as elevators, toilets, parking and evacuation sites.
+
+    - Columns starting with has_ are true if the equipment exists, false if not, and NULL if not filled in
+    - Facilities in Tokyo have the equipment of toilets by gender (columns starting with has_male_, has_female_ and has_unisex_). They are NULL for other local governments
+    - Details of each piece of equipment are in toilets, elevators, entrances, parking_spaces and nursing_rooms
+primary_key: [facility_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: facility_id
+    title: 施設 ID
+    description: "仕様の列名: facilId"
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    description: "6 桁。仕様の列名: lgCode"
+  - name: name
+    title: 名称
+  - name: name_kana
+    title: 名称（カナ）
+    description: "仕様の列名: nameKana"
+  - name: full_address
+    title: 所在地
+    description: "都道府県から建物名まで。仕様の列名: address"
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: phone_number
+    title: 電話番号
+    description: "仕様の列名: phone"
+  - name: facility_type_code
+    title: 施設種別
+    description: "1 官公庁等、2 教育・文化施設等、3 医療施設、4 保健・福祉施設、5 商業施設、6 宿泊施設、7 公園・運動施設、8 観光施設、9 交通施設、10 公共トイレ（単体）、99 その他。仕様の列名: type"
+    dimension: categorical
+  - name: has_handrail
+    title: 手すり
+    description: "仕様の列名: a_handrail"
+  - name: has_elevator
+    title: エレベーター
+    description: "仕様の列名: a_elevator"
+  - name: has_wheelchair_accessible_elevator
+    title: 車椅子使用者対応エレベーター
+    description: "仕様の列名: a_eWheelch"
+  - name: has_visually_impaired_accessible_elevator
+    title: 視覚障害者対応エレベーター
+    description: "仕様の列名: a_eVImpair"
+  - name: has_wheelchair_lift
+    title: 段差解消機
+    description: "仕様の列名: a_wLift"
+  - name: has_escalator
+    title: エスカレーター
+    description: "仕様の列名: a_escalato"
+  - name: has_wheelchair_accessible_escalator
+    title: 車椅子使用者対応エスカレーター
+    description: "池田市の CSV にだけある列。仕様の列名: a_eWheelc2"
+  - name: has_escalator_voice_guidance
+    title: エスカレーターの音声案内
+    description: "仕様の列名: a_eVGuide"
+  - name: has_toilet
+    title: トイレ
+    description: "仕様の列名: t_toilet"
+  - name: has_wheelchair_accessible_toilet
+    title: 車椅子使用者用トイレ
+    description: "仕様の列名: t_wheelcha"
+  - name: has_ostomate_toilet
+    title: オストメイト用設備設置トイレ
+    description: "仕様の列名: t_ostomate"
+  - name: has_toilet_with_diaper_changing_table
+    title: 乳幼児用おむつ交換台設置トイレ
+    description: "仕様の列名: t_dTable"
+  - name: has_toilet_with_baby_chair
+    title: 乳幼児用椅子設置トイレ
+    description: "仕様の列名: t_bChair"
+  - name: has_toilet_with_large_bed
+    title: 大型ベッド設置トイレ
+    description: "仕様の列名: t_largeBed"
+  - name: has_tactile_paving
+    title: 視覚障害者誘導用ブロック
+    description: "仕様の列名: v_bBlocks"
+  - name: information_desk_code
+    title: 案内所
+    description: "1 あり（手話対応可）、2 あり（手話対応不可）、3 なし。仕様の列名: v_infoDesk"
+    dimension: categorical
+  - name: has_information_board_for_visually_impaired
+    title: 視覚障害者対応の案内板
+    description: "仕様の列名: v_iBoard"
+  - name: has_captions
+    title: 字幕
+    description: "仕様の列名: v_captions"
+  - name: has_parking
+    title: 駐車場
+    description: "仕様の列名: p_parking"
+  - name: has_wheelchair_parking
+    title: 車椅子使用者用駐車施設
+    description: "仕様の列名: p_pWheelch"
+  - name: has_priority_parking
+    title: 優先駐車区画
+    description: "仕様の列名: p_pParking"
+  - name: has_bicycle_parking
+    title: 自転車等駐車場
+    description: "仕様の列名: p_bParking"
+  - name: has_baby_lounge
+    title: ベビー休憩室
+    description: "仕様の列名: b_bLounge"
+  - name: has_diaper_changing_table
+    title: おむつ交換台
+    description: "仕様の列名: b_dTable"
+  - name: is_food_allowed
+    title: 飲食の可否
+    description: "true が可。仕様の列名: fAllowed"
+  - name: has_wheelchair_accessible_entrance
+    title: 車椅子使用者対応出入口
+    description: "仕様の列名: e_wAEntran"
+  - name: is_designated_emergency_evacuation_site
+    title: 指定緊急避難場所
+    description: "true が指定あり。仕様の列名: d_dEShelte"
+  - name: is_designated_evacuation_shelter
+    title: 指定避難所
+    description: "true が指定あり。仕様の列名: d_dShelter"
+  - name: is_welfare_evacuation_shelter
+    title: 福祉避難所
+    description: "true が指定あり。仕様の列名: d_wShelter"
+  - name: is_temporary_stay_facility
+    title: 帰宅困難者一時滞在施設
+    description: "true が指定あり。仕様の列名: d_tSFacili"
+  - name: district_name
+    title: 地区名
+    description: "施設の所在地区名。仕様の列名: d_areaName"
+  - name: is_flood_damage_supported
+    title: 風水害への対応
+    description: "true が可。仕様の列名: d_sFDSuppo"
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: deleted_at
+    title: データの削除日時
+    description: "仕様の列名: deletedAt"
+  - name: has_male_wheelchair_accessible_toilet
+    title: 男性トイレの車椅子使用者用トイレ
+    description: "仕様の列名: tm_wheelch"
+  - name: has_male_ostomate_toilet
+    title: 男性トイレのオストメイト用設備
+    description: "仕様の列名: tm_ostomat"
+  - name: has_male_diaper_changing_table
+    title: 男性トイレの乳幼児用おむつ交換台
+    description: "仕様の列名: tm_dTable"
+  - name: has_male_baby_chair
+    title: 男性トイレの乳幼児用椅子
+    description: "仕様の列名: tm_bChair"
+  - name: has_female_wheelchair_accessible_toilet
+    title: 女性トイレの車椅子使用者用トイレ
+    description: "仕様の列名: tf_wheelch"
+  - name: has_female_ostomate_toilet
+    title: 女性トイレのオストメイト用設備
+    description: "仕様の列名: tf_ostomat"
+  - name: has_female_diaper_changing_table
+    title: 女性トイレの乳幼児用おむつ交換台
+    description: "仕様の列名: tf_dTable"
+  - name: has_female_baby_chair
+    title: 女性トイレの乳幼児用椅子
+    description: "仕様の列名: tf_bChair"
+  - name: has_unisex_wheelchair_accessible_toilet
+    title: 男女共用トイレの車椅子使用者用トイレ
+    description: "仕様の列名: tu_wheelch"
+  - name: has_unisex_ostomate_toilet
+    title: 男女共用トイレのオストメイト用設備
+    description: "仕様の列名: tu_ostomat"
+  - name: has_unisex_large_bed
+    title: 男女共用トイレの大型ベッド
+    description: "仕様の列名: tu_lBed"
+  - name: has_unisex_diaper_changing_table
+    title: 男女共用トイレの乳幼児用おむつ交換台
+    description: "仕様の列名: tu_dTable"
+  - name: has_unisex_baby_chair
+    title: 男女共用トイレの乳幼児用椅子
+    description: "仕様の列名: tu_bChair"
+  - name: has_toilet_voice_guidance
+    title: トイレの音声による案内（トイレ外）
+    description: "仕様の列名: t_vGuide"
+  - name: geometry
+    title: ジオメトリ
+    description: "施設の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

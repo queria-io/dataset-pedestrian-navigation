@@ -1,0 +1,33 @@
+{# バリアフリー対応エレベーターに型を付け、列名を付け替える。 #}
+
+select
+    regexp_extract(filename, 'data/([^/]+)/', 1) as area_id,
+    nullif(trim("equipId"), '') as equipment_id,
+    nullif(trim("facilId"), '') as facility_id,
+    nullif(trim("name"), '') as name,
+    try_cast(nullif(trim("latitude"), '') as double) as latitude,
+    try_cast(nullif(trim("longitude"), '') as double) as longitude,
+    try_cast(nullif(trim("es_dWidth"), '') as double) as door_width_cm,
+    try_cast(nullif(trim("es_cWidth"), '') as double) as car_width_cm,
+    try_cast(nullif(trim("es_cDepth"), '') as double) as car_depth_cm,
+    try_cast(try_cast(nullif(trim("es_capacit"), '') as double) as integer) as capacity,
+    try_cast(nullif(trim("es_maxLoad"), '') as double) as max_load_kg,
+    case nullif(trim("ec_handrai"), '') when '1' then true when '2' then false end as has_car_handrail,
+    case nullif(trim("ec_mirror"), '') when '1' then true when '2' then false end as has_car_mirror,
+    case nullif(trim("ec_gWDoor"), '') when '1' then true when '2' then false end as has_door_glass_window,
+    case nullif(trim("ec_wPanel"), '') when '1' then true when '2' then false end as has_car_wheelchair_panel,
+    case nullif(trim("ec_bPanel"), '') when '1' then true when '2' then false end as has_car_braille_panel,
+    case nullif(trim("ec_tGPanel"), '') when '1' then true when '2' then false end as has_car_raised_text_panel,
+    case nullif(trim("ec_vGuide"), '') when '1' then true when '2' then false end as has_car_voice_guidance,
+    case nullif(trim("ec_cGuide"), '') when '1' then true when '2' then false end as has_car_display_guidance,
+    try_cast(try_cast(nullif(trim("ec_eBType"), '') as double) as integer) as emergency_button_code,
+    case nullif(trim("el_wButton"), '') when '1' then true when '2' then false end as has_lobby_wheelchair_button,
+    case nullif(trim("el_bPanel"), '') when '1' then true when '2' then false end as has_lobby_braille_panel,
+    case nullif(trim("el_tGPanel"), '') when '1' then true when '2' then false end as has_lobby_raised_text_panel,
+    case nullif(trim("el_bBlocks"), '') when '1' then true when '2' then false end as has_lobby_tactile_paving,
+    case nullif(trim("el_vGuide"), '') when '1' then true when '2' then false end as has_lobby_voice_guidance,
+    case nullif(trim("el_roof"), '') when '1' then true when '2' then false end as has_lobby_roof,
+    case nullif(trim("el_dSign"), '') when '1' then true when '2' then false end as has_lobby_direction_sign,
+    try_cast(nullif(trim("createdAt"), '') as timestamp) as created_at,
+    try_cast(nullif(trim("updatedAt"), '') as timestamp) as updated_at
+from {{ ref('raw_bf_elevator') }}

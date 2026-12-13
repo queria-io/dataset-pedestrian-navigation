@@ -1,0 +1,108 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: バリアフリー対応エレベーター
+  en: Barrier-free elevators
+description:
+  ja: |-
+    施設にあるバリアフリー対応エレベーターです。1 行が 1 基です。施設（facilities）に facility_id で結び付きます。
+  en: |-
+    Barrier-free elevators in facilities. Each row is one elevator. It links to facilities by facility_id.
+primary_key: [equipment_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "仕様の列名: equipId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: door_width_cm
+    title: 出入口の幅員
+    description: "cm。仕様の列名: es_dWidth"
+  - name: car_width_cm
+    title: 籠の幅
+    description: "cm。仕様の列名: es_cWidth"
+  - name: car_depth_cm
+    title: 籠の奥行き
+    description: "cm。仕様の列名: es_cDepth"
+  - name: capacity
+    title: 定員数
+    description: "人。仕様の列名: es_capacit"
+  - name: max_load_kg
+    title: 最大積載荷重
+    description: "kg。仕様の列名: es_maxLoad"
+  - name: has_car_handrail
+    title: 籠内の手すり
+    description: "仕様の列名: ec_handrai"
+  - name: has_car_mirror
+    title: 籠内の鏡
+    description: "仕様の列名: ec_mirror"
+  - name: has_door_glass_window
+    title: 出入口扉のガラス窓
+    description: "仕様の列名: ec_gWDoor"
+  - name: has_car_wheelchair_panel
+    title: 籠内の車椅子使用者対応の操作盤
+    description: "仕様の列名: ec_wPanel"
+  - name: has_car_braille_panel
+    title: 籠内の操作盤の点字による表示
+    description: "仕様の列名: ec_bPanel"
+  - name: has_car_raised_text_panel
+    title: 籠内の操作盤の文字の浮き彫り
+    description: "仕様の列名: ec_tGPanel"
+  - name: has_car_voice_guidance
+    title: 籠内の音声による案内
+    description: "仕様の列名: ec_vGuide"
+  - name: has_car_display_guidance
+    title: 籠内の電光表示等による案内
+    description: "仕様の列名: ec_cGuide"
+  - name: emergency_button_code
+    title: 籠内の非常呼出しボタン
+    description: "1 あり（聴覚障害者用あり）、2 あり（聴覚障害者用なし）、3 なし。仕様の列名: ec_eBType"
+    dimension: categorical
+  - name: has_lobby_wheelchair_button
+    title: 乗降ロビーの車椅子使用者対応乗り場ボタン
+    description: "仕様の列名: el_wButton"
+  - name: has_lobby_braille_panel
+    title: 乗り場ボタンの点字による表示
+    description: "仕様の列名: el_bPanel"
+  - name: has_lobby_raised_text_panel
+    title: 乗り場ボタンの文字の浮き彫り
+    description: "仕様の列名: el_tGPanel"
+  - name: has_lobby_tactile_paving
+    title: 乗降ロビーの視覚障害者誘導用ブロック
+    description: "仕様の列名: el_bBlocks"
+  - name: has_lobby_voice_guidance
+    title: 乗降ロビーの音声による案内
+    description: "仕様の列名: el_vGuide"
+  - name: has_lobby_roof
+    title: 乗降ロビーの屋根
+    description: "仕様の列名: el_roof"
+  - name: has_lobby_direction_sign
+    title: 乗降ロビーの案内表示
+    description: "仕様の列名: el_dSign"
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: geometry
+    title: ジオメトリ
+    description: "設備の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

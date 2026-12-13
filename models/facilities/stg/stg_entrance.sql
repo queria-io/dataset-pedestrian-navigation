@@ -1,0 +1,31 @@
+{# 出入口に型を付け、列名を付け替える。 #}
+
+select
+    regexp_extract(filename, 'data/([^/]+)/', 1) as area_id,
+    nullif(trim("equipId"), '') as equipment_id,
+    nullif(trim("facilId"), '') as facility_id,
+    nullif(trim("name"), '') as name,
+    try_cast(nullif(trim("latitude"), '') as double) as latitude,
+    try_cast(nullif(trim("longitude"), '') as double) as longitude,
+    try_cast(nullif(trim("floor"), '') as double) as floor,
+    try_cast(nullif(trim("e_width"), '') as double) as width_cm,
+    case nullif(trim("e_step"), '') when '1' then true when '2' then false end as has_step,
+    case nullif(trim("ee_bBlocks"), '') when '1' then true when '2' then false end as has_tactile_paving,
+    case nullif(trim("ee_bBIDesk"), '') when '1' then true when '2' then false end as has_tactile_paving_to_information_desk,
+    case nullif(trim("ee_bBIBoar"), '') when '1' then true when '2' then false end as has_tactile_paving_to_information_board,
+    try_cast(try_cast(nullif(trim("ee_dType"), '') as double) as integer) as door_type_code,
+    case nullif(trim("ee_roof"), '') when '1' then true when '2' then false end as has_roof,
+    case nullif(trim("ee_vGuide"), '') when '1' then true when '2' then false end as has_voice_guidance,
+    case nullif(trim("ee_wLift"), '') when '1' then true when '2' then false end as has_wheelchair_lift,
+    case nullif(trim("es_fSlope"), '') when '1' then true when '2' then false end as has_fixed_slope,
+    case nullif(trim("es_mSlope"), '') when '1' then true when '2' then false end as has_portable_slope,
+    case nullif(trim("es_fSHandr"), '') when '1' then true when '2' then false end as has_fixed_slope_handrail,
+    try_cast(nullif(trim("es_fSWidth"), '') as double) as fixed_slope_width_cm,
+    try_cast(nullif(trim("es_fSMAngl"), '') as double) as fixed_slope_max_gradient,
+    case nullif(trim("ei_iDesk"), '') when '1' then true when '2' then false end as has_information_desk,
+    case nullif(trim("ei_bIBoard"), '') when '1' then true when '2' then false end as has_braille_information_board,
+    case nullif(trim("ei_vIBoard"), '') when '1' then true when '2' then false end as has_voice_information_board,
+    try_cast(try_cast(nullif(trim("ei_iType"), '') as double) as integer) as intercom_code,
+    try_cast(nullif(trim("createdAt"), '') as timestamp) as created_at,
+    try_cast(nullif(trim("updatedAt"), '') as timestamp) as updated_at
+from {{ ref('raw_entrance') }}

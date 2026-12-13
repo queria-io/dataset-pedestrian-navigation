@@ -1,0 +1,102 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 出入口
+  en: Entrances
+description:
+  ja: |-
+    施設の出入口です。1 行が 1 つの出入口です。施設（facilities）に facility_id で結び付きます。
+  en: |-
+    Entrances of facilities. Each row is one entrance. It links to facilities by facility_id.
+primary_key: [equipment_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "仕様の列名: equipId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: floor
+    title: 階数
+  - name: width_cm
+    title: 幅員
+    description: "cm。仕様の列名: e_width"
+  - name: has_step
+    title: 段差
+    description: "仕様の列名: e_step"
+  - name: has_tactile_paving
+    title: 視覚障害者誘導用ブロック
+    description: "仕様の列名: ee_bBlocks"
+  - name: has_tactile_paving_to_information_desk
+    title: 視覚障害者誘導用ブロック（案内所まで）
+    description: "仕様の列名: ee_bBIDesk"
+  - name: has_tactile_paving_to_information_board
+    title: 視覚障害者誘導用ブロック（案内板まで）
+    description: "仕様の列名: ee_bBIBoar"
+  - name: door_type_code
+    title: 戸の形式
+    description: "池田市の CSV の列。1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。仕様の列名: ee_dType"
+    dimension: categorical
+  - name: has_roof
+    title: 屋根・庇
+    description: "仕様の列名: ee_roof"
+  - name: has_voice_guidance
+    title: 音声等による誘導設備
+    description: "仕様の列名: ee_vGuide"
+  - name: has_wheelchair_lift
+    title: 段差解消機
+    description: "仕様の列名: ee_wLift"
+  - name: has_fixed_slope
+    title: 据え置き型スロープ
+    description: "仕様の列名: es_fSlope"
+  - name: has_portable_slope
+    title: 車椅子用可搬型スロープ
+    description: "仕様の列名: es_mSlope"
+  - name: has_fixed_slope_handrail
+    title: 据え置き型スロープの手すり
+    description: "仕様の列名: es_fSHandr"
+  - name: fixed_slope_width_cm
+    title: 据え置き型スロープの幅員
+    description: "cm。仕様の列名: es_fSWidth"
+  - name: fixed_slope_max_gradient
+    title: 据え置き型スロープの最大傾斜角
+    description: "%。仕様の列名: es_fSMAngl"
+  - name: has_information_desk
+    title: 案内所
+    description: "仕様の列名: ei_iDesk"
+  - name: has_braille_information_board
+    title: 点字による案内板
+    description: "仕様の列名: ei_bIBoard"
+  - name: has_voice_information_board
+    title: 音声による案内板
+    description: "仕様の列名: ei_vIBoard"
+  - name: intercom_code
+    title: インターホン
+    description: "1 あり（カメラ付き）、2 あり（カメラなし）、3 なし。仕様の列名: ei_iType"
+    dimension: categorical
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: geometry
+    title: ジオメトリ
+    description: "設備の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

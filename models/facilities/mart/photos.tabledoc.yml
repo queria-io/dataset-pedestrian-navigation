@@ -1,0 +1,53 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 写真
+  en: Photos
+description:
+  ja: |-
+    施設や設備の写真の一覧です。画像そのものは取り込んでいません。池田市・豊中市は写真を別の ZIP で配布していて、image_path がその中のパスです。東京都は image_url が画像の URL です。
+  en: |-
+    The list of photos of facilities and equipment. The images themselves are not included. Ikeda City and Toyonaka City distribute the photos in separate ZIP files, and image_path is the path inside them. For Tokyo, image_url is the URL of the image.
+primary_key: [photo_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: photo_id
+    title: 写真 ID
+    description: "仕様の列名: imageId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "toilets・elevators・entrances・parking_spaces・nursing_rooms の equipment_id。仕様の列名: equipId"
+  - name: image_path
+    title: 画像のパス
+    description: "池田市・豊中市の写真の ZIP の中のパス。画像そのものは取り込んでいない。仕様の列名: imagePath"
+  - name: image_filename
+    title: 画像のファイル名
+    description: "仕様の列名: imageFilename"
+  - name: image_url
+    title: 画像の URL
+    description: "東京都の写真の URL。仕様の列名: imageUrl"
+  - name: photo_date
+    title: 撮影日
+    description: "仕様の列名: photoDate"
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: deleted_at
+    title: データの削除日時
+    description: "仕様の列名: deletedAt"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

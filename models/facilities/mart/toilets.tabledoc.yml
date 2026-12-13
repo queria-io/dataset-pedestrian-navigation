@@ -1,0 +1,127 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: バリアフリートイレ
+  en: Barrier-free toilets
+description:
+  ja: |-
+    施設にあるバリアフリートイレです。1 行が 1 つのトイレです。施設（facilities）に facility_id で結び付きます。
+  en: |-
+    Barrier-free toilets in facilities. Each row is one toilet. It links to facilities by facility_id.
+primary_key: [equipment_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "仕様の列名: equipId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: floor
+    title: 階数
+  - name: toilet_type_code
+    title: 性別による分け
+    description: "1 共用、2 男性用、3 女性用。仕様の列名: t_tType"
+    dimension: categorical
+  - name: has_tactile_paving
+    title: 視覚障害者誘導用ブロック
+    description: "仕様の列名: t_bBlocks"
+  - name: has_voice_guidance
+    title: 音声による案内（トイレ内側）
+    description: "仕様の列名: t_vGuide"
+  - name: door_type_code
+    title: 戸の形式
+    description: "1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。池田市・豊中市・東京都の CSV の列。仕様の列名: t_doorType"
+    dimension: categorical
+  - name: entrance_width_cm
+    title: 出入口の幅員
+    description: "cm。仕様の列名: t_eWidth"
+  - name: turning_space_code
+    title: 車椅子の転回スペース
+    description: "1 あり（直径 150cm 以上）、2 あり（直径 180cm 以上）、3 なし。仕様の列名: t_tSpace"
+    dimension: categorical
+  - name: has_seat_backrest
+    title: 便座の背もたれ
+    description: "仕様の列名: t_backrest"
+  - name: has_seat_handrail
+    title: 便座の手すり
+    description: "仕様の列名: t_handrail"
+  - name: is_seat_handrail_movable
+    title: 便座の手すりの可動
+    description: "true が可動、false が固定。仕様の列名: t_mHandrai"
+  - name: has_ostomate_equipment
+    title: オストメイト用設備
+    description: "仕様の列名: t_ostomate"
+  - name: has_ostomate_hot_water
+    title: オストメイト用設備の温水対応
+    description: "仕様の列名: t_oWWater"
+  - name: has_large_bed
+    title: 大型ベッド
+    description: "仕様の列名: t_largeBed"
+  - name: has_diaper_changing_table
+    title: 乳幼児用おむつ交換台
+    description: "仕様の列名: t_dTable"
+  - name: has_baby_chair
+    title: 乳幼児用椅子
+    description: "仕様の列名: t_bChair"
+  - name: has_child_toilet_seat
+    title: 幼児用補助便座
+    description: "仕様の列名: t_auxSeat"
+  - name: has_changing_board
+    title: 着替え台
+    description: "仕様の列名: t_cBoard"
+  - name: has_emergency_button
+    title: 呼出しボタン
+    description: "仕様の列名: t_eButton"
+  - name: has_braille_panel
+    title: 操作盤の点字による表示
+    description: "仕様の列名: t_bPanel"
+  - name: has_raised_text_panel
+    title: 操作盤の文字の浮き彫り
+    description: "仕様の列名: t_tGPanel"
+  - name: has_full_length_mirror
+    title: 鏡（姿見）
+    description: "仕様の列名: t_mirror"
+  - name: faucet_type_code
+    title: 水栓金具
+    description: "1 レバー式、2 センサー式、3 その他。仕様の列名: t_fType"
+    dimension: categorical
+  - name: has_luggage_rack
+    title: 手荷物置き台
+    description: "仕様の列名: t_lRack"
+  - name: has_hook
+    title: フック
+    description: "仕様の列名: t_hook"
+  - name: has_trash_can
+    title: ごみ箱
+    description: "仕様の列名: t_trashCan"
+  - name: note
+    title: 備考
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: deleted_at
+    title: データの削除日時
+    description: "仕様の列名: deletedAt"
+  - name: geometry
+    title: ジオメトリ
+    description: "設備の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

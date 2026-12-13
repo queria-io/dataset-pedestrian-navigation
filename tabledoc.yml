@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: pedestrian_navigation
+title:
+  ja: 歩行空間ナビゲーション（歩行空間ネットワーク・バリアフリー施設）
+  en: Pedestrian Navigation (Walking Space Network and Barrier-Free Facilities)
+description:
+  ja: |-
+    国土交通省の歩行空間ナビゲーションデータプラットフォーム（ほこナビ）のオープンデータサイトで公開されている、歩行空間ネットワークデータとバリアフリー施設データです。
+
+    - 歩行空間ネットワークデータ（network スキーマ）は、駅周辺や市街地の歩行者の通り道を、交差点や出入口のノードと、歩道・横断歩道・階段・エレベーターなどのリンクで表します。リンクには幅員・縦断勾配・段差・信号・視覚障害者誘導用ブロックなどの属性があり、車椅子やベビーカーで通れる経路の検討に使えます。28 地域・リンク 52,169 本・ノード 46,437 個を収録しています
+    - バリアフリー施設データ（facilities スキーマ）は、大阪府池田市・大阪府豊中市・東京都の施設について、エレベーター・トイレ・出入口・駐車場・授乳室などのバリアフリー設備の有無と詳細を収録しています
+    - 毎月、カタログから取得し直します。大江戸線の駅のデータは期間限定の公開なので収録していません
+
+    出典：国土交通省 歩行空間ナビゲーションデータプラットフォーム オープンデータサイト（https://ckan.hokonavi.go.jp/）を加工して作成。
+  en: |-
+    The walking space network data and barrier-free facility data published on the open data site of the Pedestrian Space Navigation Data Platform (Hokonavi) of the Ministry of Land, Infrastructure, Transport and Tourism.
+
+    - The walking space network data (the network schema) represents the paths of pedestrians around stations and in urban areas with nodes at intersections and entrances, and links such as sidewalks, crosswalks, stairs and elevators. Links have attributes such as width, longitudinal slope, level difference, signals and tactile paving, which help to study routes passable by wheelchairs and strollers. It holds 28 areas, 52,169 links and 46,437 nodes
+    - The barrier-free facility data (the facilities schema) holds, for facilities in Ikeda City and Toyonaka City in Osaka Prefecture and in Tokyo, whether they have barrier-free equipment such as elevators, toilets, entrances, parking and nursing rooms, and its details
+    - It is retrieved again from the catalog every month. The data of the stations of the Oedo Line is not included because it is published for a limited time
+
+    Source: Created by processing the open data site of the Pedestrian Space Navigation Data Platform, MLIT (https://ckan.hokonavi.go.jp/).
+topics:
+  - 歩行空間ネットワーク
+  - ほこナビ
+  - バリアフリー
+  - 歩行者
+  - 車椅子
+  - 経路
+  - 勾配
+  - 段差
+  - トイレ
+  - エレベーター
+  - 移動支援
+  - 国土交通省
+language: ja
+licenses:
+  - JP-PDL-1.0
+
+sources:
+  - id: catalog
+    title: 歩行空間ナビゲーションデータプラットフォーム オープンデータサイト
+    url: https://ckan.hokonavi.go.jp/
+  - id: terms
+    title: 歩行空間ナビゲーションデータプラットフォーム オープンデータサイト 利用規約
+    url: https://www.hokonavi.go.jp/terms/
+  - id: network_spec
+    title: 歩行空間ネットワークデータ整備仕様（2024年7月）
+    url: https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_tk_000056.html
+  - id: facility_spec
+    title: バリアフリー施設等データ整備仕様
+    url: https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_tk_000056.html
+
+contributors:
+  - id: mlit
+    title: 国土交通省
+    url: https://www.mlit.go.jp/
+    roles: [rightsHolder]
+
+spatial_coverage: [JP]
+update_frequency: monthly
+schemas:
+  - name: network
+    title: 歩行空間ネットワーク
+  - name: facilities
+    title: バリアフリー施設

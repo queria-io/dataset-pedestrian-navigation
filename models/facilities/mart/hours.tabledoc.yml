@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 利用時間
+  en: Hours of use
+description:
+  ja: |-
+    施設や設備を利用できる曜日と時間です。1 行が 1 つの適用期間の利用時間です。東京都のトイレだけにあります。
+  en: |-
+    The days and times a facility or equipment can be used. Each row is the hours for one period of application. Only for toilets in Tokyo.
+primary_key: [hours_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: hours_id
+    title: 利用時間 ID
+    description: "仕様の列名: hoursId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "toilets.equipment_id。仕様の列名: equipId"
+  - name: valid_from
+    title: 定義開始日
+    description: "適用期間の初日（YYYY-MM-DD、毎年なら MM-DD）。無ければ NULL。仕様の列名: from"
+  - name: valid_through
+    title: 定義終了日
+    description: "適用期間の末日。無ければ NULL。仕様の列名: through"
+  - name: hours
+    title: 利用時間
+    description: "「曜日 時間」の組を ; で区切る。例: 月 09:30-17:30;火 09:30-17:30"
+  - name: note
+    title: 備考
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: deleted_at
+    title: データの削除日時
+    description: "仕様の列名: deletedAt"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

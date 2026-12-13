@@ -1,0 +1,36 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 歩行空間ネットワークデータの地域
+  en: Areas of walking space network data
+description:
+  ja: |-
+    ほこナビのカタログで公開されている歩行空間ネットワークデータの単位（パッケージ）の一覧です。1 行が 1 つの地域で、名称・データの最終更新日・カタログのページの URL を持ちます。
+  en: |-
+    The list of units (packages) of walking space network data published in the Hokonavi catalog. Each row is one area, with its name, the last update date of the data, and the URL of its catalog page.
+primary_key: [area_id]
+sources: [catalog]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。links・nodes の area_id と同じ"
+  - name: title
+    title: 名称
+  - name: description
+    title: 説明
+    description: "カタログの説明文"
+  - name: source_updated_date
+    title: データの最終更新日
+    description: "説明文の「最終更新日」。書かれていなければ NULL"
+  - name: page_url
+    title: カタログのページの URL
+  - name: license
+    title: ライセンス
+    description: "公共データ利用規約（第 1.0 版）"
+  - name: metadata_modified_at
+    title: カタログの更新日時
+    description: "カタログの登録情報が最後に更新された日時（UTC）"
+  - name: extent
+    title: 範囲
+    description: "その地域のノードを囲む四角形（経緯度）"
