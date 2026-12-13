@@ -21,7 +21,7 @@ columns:
     description: "areas.area_id を指す"
   - name: role
     title: 役割
-    description: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の ZIP）"
+    description: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の CSV の ZIP）・photo_images（写真の画像の ZIP）"
   - name: file
     title: ファイル名
   - name: source_url

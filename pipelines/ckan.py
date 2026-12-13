@@ -4,8 +4,9 @@
 - 取るのは公共データ利用規約（第 1.0 版）で公開されている nwd_*（歩行空間ネットワーク）と
   facility_*（バリアフリー施設）。大江戸線の駅のデータ（名前に oedo を含む）は期間限定の公開なので取らない
 - nwd_*: link.csv と node.csv をそのまま data/<パッケージ名>/ に置く
-- facility_*: ZIP を取得し、中の CSV を UTF-8 にして data/<パッケージ名>/csv/ に置く
-  （写真の画像だけの ZIP は取らない）
+- facility_*: ZIP を取得し、中の CSV を UTF-8 にして data/<パッケージ名>/csv/ に置く。
+  写真の画像だけの ZIP（名前に image を含む）は、中の画像を data/assets/<sha256>.<拡張子> に置き、
+  画像のパスと sha256 の対応を data/photo_asset.parquet に書く（FDL のアセットとして公開する）
 - 取得したファイルの記録を data/source_file.parquet、パッケージの情報を data/area.parquet に書く
 
 値の加工は dbt の stg と mart で行う。
@@ -15,6 +16,7 @@ https://ckan.hokonavi.go.jp/
 """
 
 import csv
+import hashlib
 import io
 import json
 import logging
@@ -32,6 +34,7 @@ BASE = "https://ckan.hokonavi.go.jp"
 USER_AGENT = "dataset-pedestrian-navigation (+https://github.com/queria-io/dataset-pedestrian-navigation)"
 LICENSE_ID = "pdl-jp-1.0"
 OUTPUT_DIR = Path("data")
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
 SOURCE_COLUMNS = {
     "area_id": "VARCHAR",
@@ -45,6 +48,12 @@ SOURCE_COLUMNS = {
     "retrieved_at": "VARCHAR",
     "etag": "VARCHAR",
     "last_modified": "VARCHAR",
+}
+PHOTO_ASSET_COLUMNS = {
+    "area_id": "VARCHAR",
+    "image_path": "VARCHAR",
+    "asset_sha256": "VARCHAR",
+    "bytes": "BIGINT",
 }
 AREA_COLUMNS = {
     "area_id": "VARCHAR",
@@ -77,7 +86,9 @@ def wanted_resources(package: dict, kind: str) -> list[tuple[str, dict]]:
     pairs = [(Path(r["url"]).name, r) for r in package["resources"]]
     if kind == "network":
         return [(Path(name).stem, r) for name, r in pairs if name in ("link.csv", "node.csv")]
-    return [("facility_data", r) for name, r in pairs if name.endswith(".zip") and "image" not in name]
+    return [
+        ("photo_images" if "image" in name else "facility_data", r) for name, r in pairs if name.endswith(".zip")
+    ]
 
 
 def decode(raw: bytes) -> str:
@@ -112,6 +123,24 @@ def extract_zip(zip_path: Path, directory: Path) -> list[str]:
     return [Path(m).stem for m in members]
 
 
+def extract_images(zip_path: Path, assets_dir: Path, area_id: str) -> list[dict]:
+    """ZIP の中の画像を assets_dir/<sha256>.<拡張子> に書き、画像のパスと sha256 の行を返す。"""
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    with zipfile.ZipFile(zip_path) as archive:
+        for member in archive.namelist():
+            suffix = Path(member).suffix.lower()
+            if suffix not in IMAGE_SUFFIXES:
+                continue
+            data = archive.read(member)
+            digest = hashlib.sha256(data).hexdigest()
+            target = assets_dir / f"{digest}{suffix}"
+            if not target.exists():
+                target.write_bytes(data)
+            rows.append({"area_id": area_id, "image_path": member, "asset_sha256": digest, "bytes": len(data)})
+    return rows
+
+
 def write_parquet(rows: list[dict], columns: dict[str, str], path: Path) -> None:
     lines = path.with_suffix(".jsonl")
     lines.write_text("".join(json.dumps({c: r.get(c) for c in columns}, ensure_ascii=False) + "\n" for r in rows))
@@ -130,7 +159,7 @@ def previous_rows(path: Path) -> dict[str, dict]:
     return {row["url"]: row for row in (dict(zip(names, values)) for values in cursor.fetchall())}
 
 
-def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> tuple[dict, list[dict]]:
+def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> tuple[dict, list[dict], list[dict]]:
     package = api("package_show", id=name)
     kind = kind_of(name)
     license_id = package.get("license_id")
@@ -142,13 +171,15 @@ def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> 
     resources = wanted_resources(package, kind)
     if not resources:
         raise SystemExit(f"{name}: 取り込む資源が見つからない")
-    sources = []
+    sources, images = [], []
     for role, resource in resources:
         url = resource["url"]
         path = directory / Path(url).name
         record = fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=180)
-        if kind == "facility":
+        if role == "facility_data":
             extract_zip(path, directory / "csv")
+        if role == "photo_images":
+            images += extract_images(path, output_dir / "assets", name)
         sources.append({"area_id": name, "role": role, "file": path.name, "page_url": page_url, **record})
     area = {
         "area_id": name,
@@ -161,7 +192,7 @@ def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> 
         "metadata_created": package.get("metadata_created"),
         "metadata_modified": package.get("metadata_modified"),
     }
-    return area, sources
+    return area, sources, images
 
 
 def download_all(output_dir: Path = OUTPUT_DIR) -> int:
@@ -174,6 +205,7 @@ def download_all(output_dir: Path = OUTPUT_DIR) -> int:
     for name in names:
         logger.info("%s", name)
         results.append(download_package(name, previous, output_dir))
-    write_parquet([a for a, _ in results], AREA_COLUMNS, output_dir / "area.parquet")
-    write_parquet([s for _, ss in results for s in ss], SOURCE_COLUMNS, output_dir / "source_file.parquet")
+    write_parquet([a for a, _, _ in results], AREA_COLUMNS, output_dir / "area.parquet")
+    write_parquet([s for _, ss, _ in results for s in ss], SOURCE_COLUMNS, output_dir / "source_file.parquet")
+    write_parquet([i for _, _, ims in results for i in ims], PHOTO_ASSET_COLUMNS, output_dir / "photo_asset.parquet")
     return len(names)
