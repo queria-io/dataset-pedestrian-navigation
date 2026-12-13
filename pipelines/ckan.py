@@ -144,6 +144,10 @@ def extract_images(zip_path: Path, assets_dir: Path, area_id: str) -> list[dict]
 def write_parquet(rows: list[dict], columns: dict[str, str], path: Path) -> None:
     lines = path.with_suffix(".jsonl")
     lines.write_text("".join(json.dumps({c: r.get(c) for c in columns}, ensure_ascii=False) + "\n" for r in rows))
+    if not rows:
+        duckdb.execute(f"COPY (SELECT {', '.join(f'NULL::{t} AS {c}' for c, t in columns.items())} WHERE false) TO '{path}'")
+        lines.unlink()
+        return
     spec = json.dumps(columns)
     duckdb.execute(
         f"COPY (SELECT * FROM read_json('{lines}', format = 'newline_delimited', columns = {spec.replace(chr(34), chr(39))})) TO '{path}'"
@@ -175,7 +179,14 @@ def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> 
     for role, resource in resources:
         url = resource["url"]
         path = directory / Path(url).name
-        record = fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=180)
+        try:
+            record = fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=180)
+        except OSError as error:
+            # 写真の画像の配信元は別のホスト（ckan-resource.hokonavi.go.jp）。そこが落ちていても、CSV の取り込みは止めない
+            if role != "photo_images":
+                raise
+            logger.warning("%s: 取得できなかったので画像は取り込まない（%s）", url, error)
+            continue
         if role == "facility_data":
             extract_zip(path, directory / "csv")
         if role == "photo_images":
