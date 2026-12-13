@@ -1,0 +1,34 @@
+name: "pedestrian_navigation"
+version: "1.0.0"
+
+profile: "pedestrian_navigation"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  public_names: true
+
+models:
+  pedestrian_navigation:
+    +database: pedestrian_navigation
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
+    network:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    facilities:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table

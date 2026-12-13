@@ -1,0 +1,61 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 車椅子使用者用駐車施設
+  en: Wheelchair-accessible parking
+description:
+  ja: |-
+    車椅子使用者用の駐車施設です。1 行が 1 か所です。施設（facilities）に facility_id で結び付きます。
+  en: |-
+    Parking for wheelchair users. Each row is one location. It links to facilities by facility_id.
+primary_key: [equipment_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "仕様の列名: equipId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: floor
+    title: 階数
+  - name: wheelchair_spaces
+    title: 車椅子使用者用駐車施設の数
+    description: "仕様の列名: ps_wheelch"
+  - name: has_parking_system
+    title: 駐車場の精算システム
+    description: "仕様の列名: p_pSystem"
+  - name: has_side_boarding_space
+    title: 側部乗降用スペース
+    description: "仕様の列名: pe_sSpace"
+  - name: has_rear_boarding_space
+    title: 後部乗降用スペース
+    description: "仕様の列名: pe_rSpace"
+  - name: has_roof
+    title: 屋根・庇
+    description: "仕様の列名: pe_roof"
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: geometry
+    title: ジオメトリ
+    description: "設備の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

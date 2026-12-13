@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 歩行空間ネットワークのノード
+  en: Walking space network nodes
+description:
+  ja: |-
+    歩行空間ネットワークデータのノードです。1 行が 1 地域の 1 ノードで、リンクの端点・交差点・出入口などの位置、階層、標高を持ちます。リンクとの接続は、links の start_node_id・end_node_id から分かります。
+  en: |-
+    Nodes of the walking space network data. Each row is one node of one area, the end point of links, an intersection or an entrance, with its position, floor and elevation. The connection to links is given by start_node_id and end_node_id of links.
+primary_key: [area_id, node_id]
+sources: [catalog, network_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+  - name: node_id
+    title: ノード ID
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: geometry
+    title: ジオメトリ
+    description: "ノードの位置（経緯度）"
+  - name: floor
+    title: 階層数
+    description: "屋外の地上は 0、ペデストリアンデッキ・歩道橋は 1、地下通路は -1。屋内は 1 階が 1、地下 1 階が -1。中間階は 0.5 刻み"
+  - name: elevation_m
+    title: 標高値
+    description: "メートル。小数第 1 位まで。仕様の列名: elevation"
+  - name: indoor_outdoor_code
+    title: 施設内外区分
+    description: "1 施設外、2 施設内外の境界、3 施設内。仕様の列名: in_out"
+    dimension: categorical
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

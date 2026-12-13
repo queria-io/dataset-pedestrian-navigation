@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 元のファイル
+  en: Source files
+description:
+  ja: |-
+    このスキーマのテーブルを作成した元のファイルの一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と sha256 を持ちます。
+
+    - 各テーブルの source_sha256 は、このテーブルの sha256 を指します
+    - ファイル本体は保存していません。source_url から取得できます
+  en: |-
+    The list of source files the tables of this schema are built from. Each row is one file, with its URL, the page that lists it, the retrieval time and its sha256.
+
+    - source_sha256 in each table refers to sha256 in this table
+    - The files themselves are not stored. You can download them from source_url
+primary_key: [area_id, role]
+sources: [catalog]
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "areas.area_id を指す"
+  - name: role
+    title: 役割
+    description: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の ZIP）"
+  - name: file
+    title: ファイル名
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: カタログのページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時
+    description: UTC
+  - name: etag
+    title: ETag
+    description: "取得したときの応答の ETag ヘッダー。無ければ NULL"
+  - name: last_modified
+    title: Last-Modified
+    description: "取得したときの応答の Last-Modified ヘッダー。無ければ NULL"

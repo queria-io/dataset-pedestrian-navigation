@@ -1,0 +1,221 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 歩行空間ネットワークのリンク
+  en: Walking space network links
+description:
+  ja: |-
+    歩行空間ネットワークデータのリンクです。1 行が 1 地域の 1 リンクで、歩行者が通る歩道・横断歩道・階段・エレベーターなどの 1 区間を表します。幅員・縦断勾配・段差・信号・視覚障害者誘導用ブロックなどの属性と、起点と終点の位置を結んだ線を持ちます。
+
+    - 地域（area_id）が重なる範囲では、同じ link_id が複数の地域にあり、属性が違うことがあります。主キーは area_id と link_id です
+    - 名前の末尾が _code の列は、仕様で決まったコードの数値です。99 は不明です。コードの意味は各列の説明にあります
+    - 緯度・経度の列は、最小幅員・最大勾配・最大段差・バス停などその属性の箇所の位置です
+  en: |-
+    Links of the walking space network data. Each row is one link of one area, a section that pedestrians walk such as a sidewalk, crosswalk, stairs or elevator. It has attributes such as width, longitudinal slope, level difference, signals and tactile paving, and a line joining the start and end positions.
+
+    - Where areas overlap, the same link_id appears in several areas with attributes that may differ. The primary key is area_id and link_id
+    - Columns ending in _code hold the numeric codes defined by the specification. 99 means unknown. Each column's description lists the meaning of the codes
+    - Latitude and longitude columns give the position of the place the attribute refers to, such as the minimum width, the maximum slope, the maximum level difference or a bus stop
+primary_key: [area_id, link_id]
+sources: [catalog, network_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+  - name: link_id
+    title: リンク ID
+    description: "場所情報コードなど。同じ ID が重なる範囲の複数のデータに現れることがある"
+  - name: start_node_id
+    title: 起点ノード ID
+    description: "nodes.node_id。仕様の列名: start_id"
+  - name: end_node_id
+    title: 終点ノード ID
+    description: "nodes.node_id。仕様の列名: end_id"
+  - name: length_m
+    title: リンク延長
+    description: "メートル。小数第 1 位まで。仕様の列名: distance"
+  - name: width_rank
+    title: 幅員のランク
+    description: "S・A・B・C・Z・X。S は 2m 以上、A は 1m 以上 2m 未満、C・Z は 1m 未満（Z は通行不可）、X は不明。仕様の列名: rank"
+  - name: slope_rank
+    title: 縦断勾配のランク
+    description: "S 0%、A 5% 以下、B 5% 超 8% 以下、C 8% 超 18% 以下、Z 18% 超（通行不可）、X 不明。仕様の列名: rank"
+  - name: level_difference_rank
+    title: 段差のランク
+    description: "S 0cm、A 2cm 以下、B 2cm 超 5cm 以下、C 5cm 超 10cm 以下、Z 10cm 超（通行不可）、X 不明。仕様の列名: rank"
+  - name: rank_method
+    title: ランクの設定方法
+    description: "幅員・縦断勾配・段差の順に 1 文字ずつ。1 現地調査、2 走行軌跡（例: 121）。仕様の列名: r_method"
+  - name: updated_date
+    title: リンクの作成・更新日
+    description: "仕様の列名: maint_date"
+  - name: route_structure_code
+    title: 経路の構造
+    description: "1 車道と歩道の物理的な分離あり、2 分離なし、3 横断歩道、4 横断歩道の路面標示の無い道路の横断部、5 地下通路、6 歩道橋、7 施設内通路、8 その他、99 不明。仕様の列名: rt_struct"
+    dimension: categorical
+  - name: route_type_code
+    title: 経路の種別
+    description: "1 対応する属性情報なし、2 動く歩道、3 踏切、4 エレベーター、5 エスカレーター、6 階段、7 スロープ、99 不明。仕様の列名: route_type"
+    dimension: categorical
+  - name: direction_code
+    title: 方向性
+    description: "1 両方向、2 起点から終点の方向、3 終点から起点の方向、99 不明。仕様の列名: direction"
+    dimension: categorical
+  - name: width_code
+    title: 幅員
+    description: "リンク内の最小の幅員。1 1.0m 未満、2 1.0m 以上 2.0m 未満、3 2.0m 以上 3.0m 未満、4 3.0m 以上、99 不明。仕様の列名: width"
+    dimension: categorical
+  - name: longitudinal_slope_code
+    title: 縦断勾配
+    description: "リンク内の最大の縦断勾配。1 0%、2 0% 超 5% 以下、3 5% 超 8% 以下（起点より終点が高い）、4 同（低い）、5 8% 超 18% 以下（高い）、6 同（低い）、7 18% 超（高い）、8 同（低い）、99 不明。仕様の列名: vtcl_slope"
+    dimension: categorical
+  - name: level_difference_code
+    title: 段差
+    description: "リンク内の最大の段差。1 0cm、2 2cm 以下、3 2cm 超 5cm 以下、4 5cm 超 10cm 以下、5 10cm 超、99 不明。仕様の列名: lev_diff"
+    dimension: categorical
+  - name: pedestrian_signal_code
+    title: 歩行者用信号機の有無
+    description: "1 なし、2 歩車分離式、3 押しボタン式、4 これら以外の信号機、99 不明。仕様の列名: tfc_signal"
+    dimension: categorical
+  - name: pedestrian_signal_type_code
+    title: 歩行者用信号機の種別
+    description: "1 音響設備なし、2 音響設備あり（音響用押しボタンなし）、3 音響設備あり（押しボタンあり）、99 不明。仕様の列名: tfc_s_type"
+    dimension: categorical
+  - name: tactile_paving_code
+    title: 視覚障害者誘導用ブロック等の有無
+    description: "1 なし、2 あり、99 不明。仕様の列名: brail_tile"
+    dimension: categorical
+  - name: elevator_code
+    title: エレベーターの種別
+    description: "1 なし、2 あり（バリアフリー対応なし）、3 あり（車椅子使用者対応）、4 あり（視覚障害者対応）、5 あり（車椅子使用者・視覚障害者対応）、99 不明。仕様の列名: elevator"
+    dimension: categorical
+  - name: roof_code
+    title: 屋根の有無
+    description: "1 なし、2 あり、99 不明。仕様の列名: roof"
+    dimension: categorical
+  - name: service_start_time
+    title: 供用開始時刻
+    description: "供用時間に制限があるリンクの開始時刻（HHMM。先頭の 0 が無いことがある）。99 は不明。仕様の列名: start_time"
+  - name: service_end_time
+    title: 供用終了時刻
+    description: "HHMM。99 は不明。仕様の列名: end_time"
+  - name: service_start_date
+    title: 供用開始日
+    description: "供用前のリンクの開始日。表記は元のまま（2018/7/1 など）。99 は不明。仕様の列名: start_date"
+  - name: service_end_date
+    title: 供用終了日
+    description: "供用終了が予定されているリンクの終了日。99 は不明。仕様の列名: end_date"
+  - name: closed_weekdays
+    title: 供用制限曜日
+    description: "通行できない曜日を 1（月）〜7（日）の数字で小さい順に並べる。99 は不明。仕様の列名: no_serv_d"
+  - name: access_restriction_code
+    title: 通行制限
+    description: "1 自由に通行できる、2 通り抜けが好ましくない（私有地など）、3 料金の支払いが必要、99 不明。仕様の列名: tfc_restr"
+    dimension: categorical
+  - name: min_width_m
+    title: 幅員の最小値
+    description: "メートル。小数第 1 位まで。仕様の列名: w_min"
+  - name: min_width_latitude
+    title: 最小幅員の箇所の緯度
+    description: "仕様の列名: w_min_lat"
+  - name: min_width_longitude
+    title: 最小幅員の箇所の経度
+    description: "仕様の列名: w_min_lon"
+  - name: max_longitudinal_slope
+    title: 縦断勾配の最大値
+    description: "%。仕様の列名: vSlope_max"
+  - name: max_longitudinal_slope_latitude
+    title: 縦断勾配が最大の箇所の緯度
+    description: "仕様の列名: vSlope_lat"
+  - name: max_longitudinal_slope_longitude
+    title: 縦断勾配が最大の箇所の経度
+    description: "仕様の列名: vSlope_lon"
+  - name: max_cross_slope
+    title: 横断勾配の最大値
+    description: "%。仕様の列名: hSlope_max"
+  - name: max_cross_slope_latitude
+    title: 横断勾配が最大の箇所の緯度
+    description: "仕様の列名: hSlope_lat"
+  - name: max_cross_slope_longitude
+    title: 横断勾配が最大の箇所の経度
+    description: "仕様の列名: hSlope_lon"
+  - name: surface_condition_code
+    title: 路面状況
+    description: "1 車椅子の通行に支障なし、2 支障あり、99 不明。仕様の列名: condition"
+    dimension: categorical
+  - name: max_level_difference
+    title: 段差の最大値
+    description: "cm。仕様の列名: levDif_max"
+  - name: max_level_difference_latitude
+    title: 最大段差の箇所の緯度
+    description: "仕様の列名: levDif_lat"
+  - name: max_level_difference_longitude
+    title: 最大段差の箇所の経度
+    description: "仕様の列名: levDif_lon"
+  - name: stair_count
+    title: 階段の段数
+    description: "経路の種別が階段のリンクだけ。仕様の列名: stair"
+  - name: handrail_code
+    title: 手すり
+    description: "方向は起点側から見る。1 なし、2 右側にあり、3 左側にあり、4 両側にあり、99 不明。仕様の列名: handrail"
+    dimension: categorical
+  - name: open_ditch_code
+    title: 蓋のない溝・水路の有無
+    description: "1 なし、2 あり、99 不明。仕様の列名: waterway"
+    dimension: categorical
+  - name: bus_stop_code
+    title: バス停の有無
+    description: "1 なし、2 あり、99 不明。仕様の列名: bus_stop"
+    dimension: categorical
+  - name: bus_stop_latitude
+    title: バス停の緯度
+    description: "仕様の列名: bus_s_lat"
+  - name: bus_stop_longitude
+    title: バス停の経度
+    description: "仕様の列名: bus_s_lon"
+  - name: auxiliary_facility_code
+    title: 補助施設の設置状況
+    description: "1 なし、2 車椅子ステップ付きエスカレーター、3 階段昇降機、4 段差解消機、5 音声案内装置、6 その他、99 不明。仕様の列名: facility"
+    dimension: categorical
+  - name: auxiliary_facility_latitude
+    title: 補助施設の緯度
+    description: "仕様の列名: facil_lat"
+  - name: auxiliary_facility_longitude
+    title: 補助施設の経度
+    description: "仕様の列名: facil_lon"
+  - name: elevator_latitude
+    title: エレベーターの緯度
+    description: "仕様の列名: elev_lat"
+  - name: elevator_longitude
+    title: エレベーターの経度
+    description: "仕様の列名: elev_lon"
+  - name: door_type_code
+    title: 扉の種類
+    description: "1 なし、2 自動ドア、3 自動ドア（押しボタン式）、4 手動式引戸、5 手動式開戸、6 回転ドア、7 その他、99 不明。仕様の列名: door_type"
+    dimension: categorical
+  - name: pedestrian_signal_latitude
+    title: 信号の緯度
+    description: "仕様の列名: tfc_s_lat"
+  - name: pedestrian_signal_longitude
+    title: 信号の経度
+    description: "仕様の列名: tfc_s_lon"
+  - name: daily_traffic_volume
+    title: 日交通量
+    description: "センサスの対象区間だけ。仕様の列名: day_trfc"
+  - name: main_user_code
+    title: 主な利用者
+    description: "1 歩行者、2 車両、99 不明。仕様の列名: main_user"
+    dimension: categorical
+  - name: street_name
+    title: 通り名称または交差点名称
+    description: "通称名があるとき。リンクが交差点のときは交差点名。99 は不明。仕様の列名: st_name"
+  - name: geometry
+    title: ジオメトリ
+    description: "起点と終点のノードの位置を結んだ線（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"

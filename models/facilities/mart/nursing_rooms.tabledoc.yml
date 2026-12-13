@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 乳幼児用施設
+  en: Nursing rooms
+description:
+  ja: |-
+    授乳室・おむつ交換のための施設です。1 行が 1 か所です。施設（facilities）に facility_id で結び付きます。
+  en: |-
+    Nursing rooms and diaper changing facilities. Each row is one location. It links to facilities by facility_id.
+primary_key: [equipment_id]
+sources: [catalog, facility_spec]
+licenses:
+  - JP-PDL-1.0
+columns:
+  - name: area_id
+    title: 地域 ID
+    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+  - name: equipment_id
+    title: バリアフリー設備 ID
+    description: "仕様の列名: equipId"
+  - name: facility_id
+    title: 施設 ID
+    description: "facilities.facility_id。仕様の列名: facilId"
+  - name: name
+    title: 名称
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: floor
+    title: 階数
+  - name: has_nursing_space
+    title: 授乳・搾乳のためのスペース
+    description: "仕様の列名: b_nSpace"
+  - name: has_diaper_changing_table
+    title: おむつ交換台
+    description: "仕様の列名: b_dTable"
+  - name: nursing_space_count
+    title: 授乳・搾乳スペースの数
+    description: "仕様の列名: b_nSCount"
+  - name: diaper_changing_table_count
+    title: おむつ交換台の数
+    description: "仕様の列名: b_dTCount"
+  - name: has_water_heater
+    title: 給湯設備
+    description: "仕様の列名: b_wHeater"
+  - name: has_sink
+    title: シンク
+    description: "仕様の列名: b_sink"
+  - name: has_diaper_trash_can
+    title: おむつ用ごみ箱
+    description: "仕様の列名: b_dTCan"
+  - name: created_at
+    title: データの作成日時
+    description: "仕様の列名: createdAt"
+  - name: updated_at
+    title: データの変更日時
+    description: "仕様の列名: updatedAt"
+  - name: geometry
+    title: ジオメトリ
+    description: "設備の位置（経緯度）"
+  - name: source_url
+    title: 取得元ファイルの URL
+    description: "この行を取り込んだファイルの URL"
+  - name: source_sha256
+    title: 取得元ファイルの sha256
+    description: "source_files.sha256 を指す"
