@@ -14,7 +14,7 @@
 - 提供情報の最新性・正確性・完全性は保証されません
 - データの仕様は国土交通省の[歩行空間ネットワークデータ整備仕様（2024年7月）](https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_tk_000056.html)と、同じページのバリアフリー施設等データ整備仕様にあります
 - 大江戸線の駅のデータ（名前に `oedo` を含むパッケージ）は期間限定の公開なので取り込んでいません
-- 施設の写真の画像そのものは取り込んでいません。`facilities.photos` に画像のパスまたは URL があります
+- 施設の写真は、池田市・豊中市の画像を FDL のアセットとして取り込み、`facilities.photos.asset_sha256` から取得できます。東京都の写真は画像を取り込まず、`facilities.photos.image_url` に配布元の URL があります
 
 加工の内容:
 
