@@ -4,9 +4,9 @@ title:
   en: Photos
 description:
   ja: |-
-    施設や設備の写真の一覧です。池田市・豊中市の写真は画像をアセットとして持ち、asset_sha256 から取得できます（image_path は配布元の画像の ZIP の中のパス）。東京都の写真は画像を取り込んでいなくて、image_url が配布元の画像の URL です。
+    施設や設備の写真の一覧です。池田市・豊中市の写真は画像をアセットとして持ち、asset_sha256 から取得できます（image_path は配布元の CSV にある images/ から始まる相対パス）。東京都の写真は画像を取り込んでいなくて、image_url が配布元の画像の URL です。
   en: |-
-    The list of photos of facilities and equipment. The images of Ikeda City and Toyonaka City are held as assets and can be fetched with asset_sha256 (image_path is the path inside the source image ZIP). The images of Tokyo are not included, and image_url is the URL of the image at the source.
+    The list of photos of facilities and equipment. The images of Ikeda City and Toyonaka City are held as assets and can be fetched with asset_sha256 (image_path is the relative path starting with images/ in the source CSV). The images of Tokyo are not included, and image_url is the URL of the image at the source.
 primary_key: [photo_id]
 sources: [catalog, facility_spec]
 licenses:
@@ -26,7 +26,7 @@ columns:
     description: "toilets・elevators・entrances・parking_spaces・nursing_rooms の equipment_id。仕様の列名: equipId"
   - name: image_path
     title: 画像のパス
-    description: "配布元の画像の ZIP の中のパス（池田市・豊中市）。仕様の列名: imagePath"
+    description: "配布元の CSV にある images/ から始まる相対パス（池田市・豊中市）。仕様の列名: imagePath"
   - name: image_filename
     title: 画像のファイル名
     description: "仕様の列名: imageFilename"

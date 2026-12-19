@@ -16,5 +16,6 @@ jobs:
       - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
+      - run: uv run python -m pytest -q tests_py
       - run: uv run python -c "import main; main.download_all()"
       - run: uv run dbt build --profiles-dir ci
