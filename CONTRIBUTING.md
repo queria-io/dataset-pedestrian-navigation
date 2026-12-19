@@ -17,10 +17,14 @@ scripts/build.sh   # fdl checkout → python main.py → fdl commit
 ## 確認
 
 ```bash
+uv run python -m pytest -q tests_py                    # 写真の取得と欠落検知を確認
 uv run python -c "import main; main.download_all()"   # data/ に取得
 uv run dbt build --profiles-dir ci                      # テーブルを作り、tests/ を流す
 uv run --with tabledoc==0.10.0 tabledoc validate --strict
 ```
 
 列の名前と説明は `models/*/mart/*.tabledoc.yml` にあります。仕様の列名との対応は各列の説明に書きます。
-- 写真の画像の ZIP は別のホスト（ckan-resource.hokonavi.go.jp）にある。そのホストに届かないときは警告を出して画像だけ取り込まず、ほかのテーブルは作る。画像がある地域で、`image_path` が ZIP の中に無い写真があると `tests/photos_have_asset.sql` が失敗する
+
+画像 ZIP を取得できない場合や、CSV の `image_path` に対応する画像がない場合はビルドが失敗します。外部 URL だけの写真は対象外です。
+
+池田市と豊中市の画像 ZIP 4 本は、配布元の証明書が期限切れの場合に限り、`pipelines/photo_zip.py` で証明書と ZIP の SHA-256 を照合します。どちらかが変わると取得を中止します。証明書の更新後は通常の HTTPS で取得できることを確認し、この暫定処理を削除してください。

@@ -26,6 +26,7 @@ from pathlib import Path
 
 import duckdb
 
+from pipelines.photo_zip import fetch_photo_zip
 from shared.fetch import fetch, fetch_file, replacing
 
 logger = logging.getLogger("pipelines")
@@ -82,7 +83,7 @@ def kind_of(name: str) -> str | None:
 
 
 def wanted_resources(package: dict, kind: str) -> list[tuple[str, dict]]:
-    """(役割, リソース) の一覧。network は link・node の CSV、facility は画像だけでない ZIP。"""
+    """(役割, リソース) の一覧。network は link・node の CSV、facility は CSV と画像の ZIP。"""
     pairs = [(Path(r["url"]).name, r) for r in package["resources"]]
     if kind == "network":
         return [(Path(name).stem, r) for name, r in pairs if name in ("link.csv", "node.csv")]
@@ -128,15 +129,24 @@ def extract_images(zip_path: Path, assets_dir: Path, area_id: str) -> list[dict]
     assets_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     with zipfile.ZipFile(zip_path) as archive:
-        for member in archive.namelist():
+        for info in archive.infolist():
+            member = info.filename.replace("\\", "/")
+            parts = Path(member).parts
+            if info.is_dir() or "__MACOSX" in parts or Path(member).name.startswith("._"):
+                continue
+            # CSV は images/ から始まり、ZIP にはその上に自治体のフォルダーが付くことがある。
+            if "images" in parts:
+                member = "/".join(parts[parts.index("images"):])
             suffix = Path(member).suffix.lower()
             if suffix not in IMAGE_SUFFIXES:
                 continue
-            data = archive.read(member)
+            data = archive.read(info)
+            if not data:
+                raise ValueError(f"{zip_path}: 空の画像 {member}")
             digest = hashlib.sha256(data).hexdigest()
             target = assets_dir / f"{digest}{suffix}"
-            if not target.exists():
-                target.write_bytes(data)
+            with replacing(target) as partial:
+                partial.write_bytes(data)
             rows.append({"area_id": area_id, "image_path": member, "asset_sha256": digest, "bytes": len(data)})
     return rows
 
@@ -175,22 +185,24 @@ def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> 
     resources = wanted_resources(package, kind)
     if not resources:
         raise SystemExit(f"{name}: 取り込む資源が見つからない")
-    sources, images = [], []
+    sources, images = [], {}
     for role, resource in resources:
         url = resource["url"]
         path = directory / Path(url).name
-        try:
+        if role == "photo_images":
+            record = fetch_photo_zip(url, path, previous=previous.get(url), user_agent=USER_AGENT)
+        else:
             record = fetch_file(url, path, previous=previous.get(url), user_agent=USER_AGENT, timeout=180)
-        except OSError as error:
-            # 写真の画像の配信元は別のホスト（ckan-resource.hokonavi.go.jp）。そこが落ちていても、CSV の取り込みは止めない
-            if role != "photo_images":
-                raise
-            logger.warning("%s: 取得できなかったので画像は取り込まない（%s）", url, error)
-            continue
         if role == "facility_data":
             extract_zip(path, directory / "csv")
         if role == "photo_images":
-            images += extract_images(path, output_dir / "assets", name)
+            photos = extract_images(path, output_dir / "assets", name)
+            if not photos:
+                raise ValueError(f"{url}: ZIP に画像がありません")
+            for photo in photos:
+                key = photo["image_path"]
+                if images.setdefault(key, photo) != photo:
+                    raise ValueError(f"{name}: 同じパスに異なる画像があります: {key}")
         sources.append({"area_id": name, "role": role, "file": path.name, "page_url": page_url, **record})
     area = {
         "area_id": name,
@@ -203,7 +215,7 @@ def download_package(name: str, previous: dict[str, dict], output_dir: Path) -> 
         "metadata_created": package.get("metadata_created"),
         "metadata_modified": package.get("metadata_modified"),
     }
-    return area, sources, images
+    return area, sources, list(images.values())
 
 
 def download_all(output_dir: Path = OUTPUT_DIR) -> int:
