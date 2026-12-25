@@ -41,6 +41,7 @@ columns:
     description:
       ja: "6 桁。仕様の列名: lgCode"
       en: '6 digits. Column name in the specification: lgCode'
+    entity: city
   - name: name
     title:
       ja: 名称
