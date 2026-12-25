@@ -13,7 +13,7 @@ description:
 
     - source_sha256 in each table refers to sha256 in this table
     - The files themselves are not stored. You can download them from source_url
-primary_key: [area_id, role]
+primary_key: [area_id, role, file]
 sources: [catalog]
 columns:
   - name: area_id
