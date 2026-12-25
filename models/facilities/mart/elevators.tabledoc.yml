@@ -13,96 +13,218 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "仕様の列名: equipId"
+      en: 'Column name in the specification: equipId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: door_width_cm
-    title: 出入口の幅員
-    description: "cm。仕様の列名: es_dWidth"
+    title:
+      ja: 出入口の幅員
+      en: Entrance width
+    description:
+      ja: "cm。仕様の列名: es_dWidth"
+      en: 'cm. Column name in the specification: es_dWidth'
   - name: car_width_cm
-    title: 籠の幅
-    description: "cm。仕様の列名: es_cWidth"
+    title:
+      ja: 籠の幅
+      en: Car width
+    description:
+      ja: "cm。仕様の列名: es_cWidth"
+      en: 'cm. Column name in the specification: es_cWidth'
   - name: car_depth_cm
-    title: 籠の奥行き
-    description: "cm。仕様の列名: es_cDepth"
+    title:
+      ja: 籠の奥行き
+      en: Car depth
+    description:
+      ja: "cm。仕様の列名: es_cDepth"
+      en: 'cm. Column name in the specification: es_cDepth'
   - name: capacity
-    title: 定員数
-    description: "人。仕様の列名: es_capacit"
+    title:
+      ja: 定員数
+      en: Capacity (number of persons)
+    description:
+      ja: "人。仕様の列名: es_capacit"
+      en: 'persons. Column name in the specification: es_capacit'
   - name: max_load_kg
-    title: 最大積載荷重
-    description: "kg。仕様の列名: es_maxLoad"
+    title:
+      ja: 最大積載荷重
+      en: Maximum payload
+    description:
+      ja: "kg。仕様の列名: es_maxLoad"
+      en: 'kg. Column name in the specification: es_maxLoad'
   - name: has_car_handrail
-    title: 籠内の手すり
-    description: "仕様の列名: ec_handrai"
+    title:
+      ja: 籠内の手すり
+      en: Handrail in car
+    description:
+      ja: "仕様の列名: ec_handrai"
+      en: 'Column name in the specification: ec_handrai'
   - name: has_car_mirror
-    title: 籠内の鏡
-    description: "仕様の列名: ec_mirror"
+    title:
+      ja: 籠内の鏡
+      en: Mirror in car
+    description:
+      ja: "仕様の列名: ec_mirror"
+      en: 'Column name in the specification: ec_mirror'
   - name: has_door_glass_window
-    title: 出入口扉のガラス窓
-    description: "仕様の列名: ec_gWDoor"
+    title:
+      ja: 出入口扉のガラス窓
+      en: Glass window in the entrance door
+    description:
+      ja: "仕様の列名: ec_gWDoor"
+      en: 'Column name in the specification: ec_gWDoor'
   - name: has_car_wheelchair_panel
-    title: 籠内の車椅子使用者対応の操作盤
-    description: "仕様の列名: ec_wPanel"
+    title:
+      ja: 籠内の車椅子使用者対応の操作盤
+      en: Wheelchair-accessible operating panel in car
+    description:
+      ja: "仕様の列名: ec_wPanel"
+      en: 'Column name in the specification: ec_wPanel'
   - name: has_car_braille_panel
-    title: 籠内の操作盤の点字による表示
-    description: "仕様の列名: ec_bPanel"
+    title:
+      ja: 籠内の操作盤の点字による表示
+      en: Braille indication on operating panel in car
+    description:
+      ja: "仕様の列名: ec_bPanel"
+      en: 'Column name in the specification: ec_bPanel'
   - name: has_car_raised_text_panel
-    title: 籠内の操作盤の文字の浮き彫り
-    description: "仕様の列名: ec_tGPanel"
+    title:
+      ja: 籠内の操作盤の文字の浮き彫り
+      en: Embossed lettering on operating panel in car
+    description:
+      ja: "仕様の列名: ec_tGPanel"
+      en: 'Column name in the specification: ec_tGPanel'
   - name: has_car_voice_guidance
-    title: 籠内の音声による案内
-    description: "仕様の列名: ec_vGuide"
+    title:
+      ja: 籠内の音声による案内
+      en: Voice guidance in car
+    description:
+      ja: "仕様の列名: ec_vGuide"
+      en: 'Column name in the specification: ec_vGuide'
   - name: has_car_display_guidance
-    title: 籠内の電光表示等による案内
-    description: "仕様の列名: ec_cGuide"
+    title:
+      ja: 籠内の電光表示等による案内
+      en: Guidance by electronic display etc. in car
+    description:
+      ja: "仕様の列名: ec_cGuide"
+      en: 'Column name in the specification: ec_cGuide'
   - name: emergency_button_code
-    title: 籠内の非常呼出しボタン
-    description: "1 あり（聴覚障害者用あり）、2 あり（聴覚障害者用なし）、3 なし。仕様の列名: ec_eBType"
+    title:
+      ja: 籠内の非常呼出しボタン
+      en: Emergency call button in car
+    description:
+      ja: "1 あり（聴覚障害者用あり）、2 あり（聴覚障害者用なし）、3 なし。仕様の列名: ec_eBType"
+      en: '1 present (with provision for the hearing impaired), 2 present (without provision for the hearing impaired), 3 absent. Column name in the specification: ec_eBType'
     dimension: categorical
   - name: has_lobby_wheelchair_button
-    title: 乗降ロビーの車椅子使用者対応乗り場ボタン
-    description: "仕様の列名: el_wButton"
+    title:
+      ja: 乗降ロビーの車椅子使用者対応乗り場ボタン
+      en: Wheelchair-accessible hall call button in elevator lobby
+    description:
+      ja: "仕様の列名: el_wButton"
+      en: 'Column name in the specification: el_wButton'
   - name: has_lobby_braille_panel
-    title: 乗り場ボタンの点字による表示
-    description: "仕様の列名: el_bPanel"
+    title:
+      ja: 乗り場ボタンの点字による表示
+      en: Braille on hall call buttons
+    description:
+      ja: "仕様の列名: el_bPanel"
+      en: 'Column name in the specification: el_bPanel'
   - name: has_lobby_raised_text_panel
-    title: 乗り場ボタンの文字の浮き彫り
-    description: "仕様の列名: el_tGPanel"
+    title:
+      ja: 乗り場ボタンの文字の浮き彫り
+      en: Raised lettering on hall call buttons
+    description:
+      ja: "仕様の列名: el_tGPanel"
+      en: 'Column name in the specification: el_tGPanel'
   - name: has_lobby_tactile_paving
-    title: 乗降ロビーの視覚障害者誘導用ブロック
-    description: "仕様の列名: el_bBlocks"
+    title:
+      ja: 乗降ロビーの視覚障害者誘導用ブロック
+      en: Tactile guide blocks for visually impaired people in elevator lobby
+    description:
+      ja: "仕様の列名: el_bBlocks"
+      en: 'Column name in the specification: el_bBlocks'
   - name: has_lobby_voice_guidance
-    title: 乗降ロビーの音声による案内
-    description: "仕様の列名: el_vGuide"
+    title:
+      ja: 乗降ロビーの音声による案内
+      en: Voice guidance in elevator lobby
+    description:
+      ja: "仕様の列名: el_vGuide"
+      en: 'Column name in the specification: el_vGuide'
   - name: has_lobby_roof
-    title: 乗降ロビーの屋根
-    description: "仕様の列名: el_roof"
+    title:
+      ja: 乗降ロビーの屋根
+      en: Roof of elevator lobby
+    description:
+      ja: "仕様の列名: el_roof"
+      en: 'Column name in the specification: el_roof'
   - name: has_lobby_direction_sign
-    title: 乗降ロビーの案内表示
-    description: "仕様の列名: el_dSign"
+    title:
+      ja: 乗降ロビーの案内表示
+      en: Information signage in elevator lobby
+    description:
+      ja: "仕様の列名: el_dSign"
+      en: 'Column name in the specification: el_dSign'
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: geometry
-    title: ジオメトリ
-    description: "設備の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "設備の位置（経緯度）"
+      en: Location of the equipment (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

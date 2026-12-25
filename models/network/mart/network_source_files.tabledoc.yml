@@ -17,29 +17,55 @@ primary_key: [area_id, role]
 sources: [catalog]
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "areas.area_id を指す"
+      en: Refers to areas.area_id
   - name: role
-    title: 役割
-    description: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の ZIP）"
+    title:
+      ja: 役割
+      en: Role
+    description:
+      ja: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の ZIP）"
+      en: link, node (pedestrian space network), facility_data (ZIP of barrier-free facilities)
   - name: file
-    title: ファイル名
+    title:
+      ja: ファイル名
+      en: File name
   - name: source_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: page_url
-    title: カタログのページの URL
+    title:
+      ja: カタログのページの URL
+      en: Catalog page URL
   - name: sha256
-    title: ファイルの sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得した日時
+    title:
+      ja: 取得した日時
+      en: Retrieval date and time
     description: UTC
   - name: etag
     title: ETag
-    description: "取得したときの応答の ETag ヘッダー。無ければ NULL"
+    description:
+      ja: "取得したときの応答の ETag ヘッダー。無ければ NULL"
+      en: ETag header of the response at retrieval. NULL if none
   - name: last_modified
     title: Last-Modified
-    description: "取得したときの応答の Last-Modified ヘッダー。無ければ NULL"
+    description:
+      ja: "取得したときの応答の Last-Modified ヘッダー。無ければ NULL"
+      en: Last-Modified header of the response at retrieval. NULL if none

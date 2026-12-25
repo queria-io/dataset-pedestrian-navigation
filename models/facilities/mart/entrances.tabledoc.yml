@@ -13,90 +13,202 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "仕様の列名: equipId"
+      en: 'Column name in the specification: equipId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: floor
-    title: 階数
+    title:
+      ja: 階数
+      en: Number of floors
   - name: width_cm
-    title: 幅員
-    description: "cm。仕様の列名: e_width"
+    title:
+      ja: 幅員
+      en: Road width
+    description:
+      ja: "cm。仕様の列名: e_width"
+      en: 'cm. Column name in the specification: e_width'
   - name: has_step
-    title: 段差
-    description: "仕様の列名: e_step"
+    title:
+      ja: 段差
+      en: Level difference
+    description:
+      ja: "仕様の列名: e_step"
+      en: 'Column name in the specification: e_step'
   - name: has_tactile_paving
-    title: 視覚障害者誘導用ブロック
-    description: "仕様の列名: ee_bBlocks"
+    title:
+      ja: 視覚障害者誘導用ブロック
+      en: Tactile paving for visually impaired people
+    description:
+      ja: "仕様の列名: ee_bBlocks"
+      en: 'Column name in the specification: ee_bBlocks'
   - name: has_tactile_paving_to_information_desk
-    title: 視覚障害者誘導用ブロック（案内所まで）
-    description: "仕様の列名: ee_bBIDesk"
+    title:
+      ja: 視覚障害者誘導用ブロック（案内所まで）
+      en: Tactile paving for visually impaired people (to information desk)
+    description:
+      ja: "仕様の列名: ee_bBIDesk"
+      en: 'Column name in the specification: ee_bBIDesk'
   - name: has_tactile_paving_to_information_board
-    title: 視覚障害者誘導用ブロック（案内板まで）
-    description: "仕様の列名: ee_bBIBoar"
+    title:
+      ja: 視覚障害者誘導用ブロック（案内板まで）
+      en: Tactile paving for visually impaired people (to information board)
+    description:
+      ja: "仕様の列名: ee_bBIBoar"
+      en: 'Column name in the specification: ee_bBIBoar'
   - name: door_type_code
-    title: 戸の形式
-    description: "池田市の CSV の列。1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。仕様の列名: ee_dType"
+    title:
+      ja: 戸の形式
+      en: Door type
+    description:
+      ja: "池田市の CSV の列。1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。仕様の列名: ee_dType"
+      en: 'Column in the Ikeda City CSV. 1 none, 2 sliding door, 3 hinged door, 4 revolving door, 5 folding door, 6 other. Column name in the specification: ee_dType'
     dimension: categorical
   - name: has_roof
-    title: 屋根・庇
-    description: "仕様の列名: ee_roof"
+    title:
+      ja: 屋根・庇
+      en: Roof and eaves
+    description:
+      ja: "仕様の列名: ee_roof"
+      en: 'Column name in the specification: ee_roof'
   - name: has_voice_guidance
-    title: 音声等による誘導設備
-    description: "仕様の列名: ee_vGuide"
+    title:
+      ja: 音声等による誘導設備
+      en: Guidance equipment using audio, etc.
+    description:
+      ja: "仕様の列名: ee_vGuide"
+      en: 'Column name in the specification: ee_vGuide'
   - name: has_wheelchair_lift
-    title: 段差解消機
-    description: "仕様の列名: ee_wLift"
+    title:
+      ja: 段差解消機
+      en: Step lift
+    description:
+      ja: "仕様の列名: ee_wLift"
+      en: 'Column name in the specification: ee_wLift'
   - name: has_fixed_slope
-    title: 据え置き型スロープ
-    description: "仕様の列名: es_fSlope"
+    title:
+      ja: 据え置き型スロープ
+      en: Portable ramp
+    description:
+      ja: "仕様の列名: es_fSlope"
+      en: 'Column name in the specification: es_fSlope'
   - name: has_portable_slope
-    title: 車椅子用可搬型スロープ
-    description: "仕様の列名: es_mSlope"
+    title:
+      ja: 車椅子用可搬型スロープ
+      en: Portable wheelchair ramp
+    description:
+      ja: "仕様の列名: es_mSlope"
+      en: 'Column name in the specification: es_mSlope'
   - name: has_fixed_slope_handrail
-    title: 据え置き型スロープの手すり
-    description: "仕様の列名: es_fSHandr"
+    title:
+      ja: 据え置き型スロープの手すり
+      en: Handrail of portable ramp
+    description:
+      ja: "仕様の列名: es_fSHandr"
+      en: 'Column name in the specification: es_fSHandr'
   - name: fixed_slope_width_cm
-    title: 据え置き型スロープの幅員
-    description: "cm。仕様の列名: es_fSWidth"
+    title:
+      ja: 据え置き型スロープの幅員
+      en: Width of portable ramp
+    description:
+      ja: "cm。仕様の列名: es_fSWidth"
+      en: 'cm. Column name in the specification: es_fSWidth'
   - name: fixed_slope_max_gradient
-    title: 据え置き型スロープの最大傾斜角
-    description: "%。仕様の列名: es_fSMAngl"
+    title:
+      ja: 据え置き型スロープの最大傾斜角
+      en: Maximum slope angle of portable ramp
+    description:
+      ja: "%。仕様の列名: es_fSMAngl"
+      en: '%. Column name in the specification: es_fSMAngl'
   - name: has_information_desk
-    title: 案内所
-    description: "仕様の列名: ei_iDesk"
+    title:
+      ja: 案内所
+      en: Information desk
+    description:
+      ja: "仕様の列名: ei_iDesk"
+      en: 'Column name in the specification: ei_iDesk'
   - name: has_braille_information_board
-    title: 点字による案内板
-    description: "仕様の列名: ei_bIBoard"
+    title:
+      ja: 点字による案内板
+      en: Braille information board
+    description:
+      ja: "仕様の列名: ei_bIBoard"
+      en: 'Column name in the specification: ei_bIBoard'
   - name: has_voice_information_board
-    title: 音声による案内板
-    description: "仕様の列名: ei_vIBoard"
+    title:
+      ja: 音声による案内板
+      en: Audio guide board
+    description:
+      ja: "仕様の列名: ei_vIBoard"
+      en: 'Column name in the specification: ei_vIBoard'
   - name: intercom_code
-    title: インターホン
-    description: "1 あり（カメラ付き）、2 あり（カメラなし）、3 なし。仕様の列名: ei_iType"
+    title:
+      ja: インターホン
+      en: Intercom
+    description:
+      ja: "1 あり（カメラ付き）、2 あり（カメラなし）、3 なし。仕様の列名: ei_iType"
+      en: '1 present (with camera), 2 present (without camera), 3 absent. Column name in the specification: ei_iType'
     dimension: categorical
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: geometry
-    title: ジオメトリ
-    description: "設備の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "設備の位置（経緯度）"
+      en: Location of the equipment (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

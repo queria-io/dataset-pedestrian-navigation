@@ -13,24 +13,52 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。links・nodes の area_id と同じ"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。links・nodes の area_id と同じ"
+      en: Package name in the Hoko-navi catalog (nwd_tokyo, etc.). Same as area_id in links and nodes
   - name: title
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: description
-    title: 説明
-    description: "カタログの説明文"
+    title:
+      ja: 説明
+      en: Description
+    description:
+      ja: "カタログの説明文"
+      en: Description in the catalog
   - name: source_updated_date
-    title: データの最終更新日
-    description: "説明文の「最終更新日」。書かれていなければ NULL"
+    title:
+      ja: データの最終更新日
+      en: Last data update date
+    description:
+      ja: "説明文の「最終更新日」。書かれていなければ NULL"
+      en: '"Last updated date" in the description text. NULL if not written'
   - name: page_url
-    title: カタログのページの URL
+    title:
+      ja: カタログのページの URL
+      en: Catalog page URL
   - name: license
-    title: ライセンス
-    description: "公共データ利用規約（第 1.0 版）"
+    title:
+      ja: ライセンス
+      en: License
+    description:
+      ja: "公共データ利用規約（第 1.0 版）"
+      en: Public Data License (version 1.0)
   - name: metadata_modified_at
-    title: カタログの更新日時
-    description: "カタログの登録情報が最後に更新された日時（UTC）"
+    title:
+      ja: カタログの更新日時
+      en: Catalog update date and time
+    description:
+      ja: "カタログの登録情報が最後に更新された日時（UTC）"
+      en: Date and time the catalog registration information was last updated (UTC)
   - name: extent
-    title: 範囲
-    description: "その地域のノードを囲む四角形（経緯度）"
+    title:
+      ja: 範囲
+      en: Range
+    description:
+      ja: "その地域のノードを囲む四角形（経緯度）"
+      en: Rectangle enclosing the nodes of the area (longitude and latitude)

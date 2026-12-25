@@ -13,115 +13,257 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "仕様の列名: equipId"
+      en: 'Column name in the specification: equipId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: floor
-    title: 階数
+    title:
+      ja: 階数
+      en: Number of floors
   - name: toilet_type_code
-    title: 性別による分け
-    description: "1 共用、2 男性用、3 女性用。仕様の列名: t_tType"
+    title:
+      ja: 性別による分け
+      en: Breakdown by sex
+    description:
+      ja: "1 共用、2 男性用、3 女性用。仕様の列名: t_tType"
+      en: '1 shared, 2 for men, 3 for women. Column name in the specification: t_tType'
     dimension: categorical
   - name: has_tactile_paving
-    title: 視覚障害者誘導用ブロック
-    description: "仕様の列名: t_bBlocks"
+    title:
+      ja: 視覚障害者誘導用ブロック
+      en: Tactile paving for visually impaired people
+    description:
+      ja: "仕様の列名: t_bBlocks"
+      en: 'Column name in the specification: t_bBlocks'
   - name: has_voice_guidance
-    title: 音声による案内（トイレ内側）
-    description: "仕様の列名: t_vGuide"
+    title:
+      ja: 音声による案内（トイレ内側）
+      en: Audio guidance (inside toilet)
+    description:
+      ja: "仕様の列名: t_vGuide"
+      en: 'Column name in the specification: t_vGuide'
   - name: door_type_code
-    title: 戸の形式
-    description: "1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。池田市・豊中市・東京都の CSV の列。仕様の列名: t_doorType"
+    title:
+      ja: 戸の形式
+      en: Door type
+    description:
+      ja: "1 なし、2 引き戸、3 開き戸、4 回転戸、5 折戸、6 その他。池田市・豊中市・東京都の CSV の列。仕様の列名: t_doorType"
+      en: '1 none, 2 sliding door, 3 hinged door, 4 revolving door, 5 folding door, 6 other. Column in the CSV of Ikeda City, Toyonaka City and Tokyo Metropolis. Column name in the specification: t_doorType'
     dimension: categorical
   - name: entrance_width_cm
-    title: 出入口の幅員
-    description: "cm。仕様の列名: t_eWidth"
+    title:
+      ja: 出入口の幅員
+      en: Entrance width
+    description:
+      ja: "cm。仕様の列名: t_eWidth"
+      en: 'cm. Column name in the specification: t_eWidth'
   - name: turning_space_code
-    title: 車椅子の転回スペース
-    description: "1 あり（直径 150cm 以上）、2 あり（直径 180cm 以上）、3 なし。仕様の列名: t_tSpace"
+    title:
+      ja: 車椅子の転回スペース
+      en: Wheelchair turning space
+    description:
+      ja: "1 あり（直径 150cm 以上）、2 あり（直径 180cm 以上）、3 なし。仕様の列名: t_tSpace"
+      en: '1 present (150cm or more in diameter), 2 present (180cm or more in diameter), 3 absent. Column name in the specification: t_tSpace'
     dimension: categorical
   - name: has_seat_backrest
-    title: 便座の背もたれ
-    description: "仕様の列名: t_backrest"
+    title:
+      ja: 便座の背もたれ
+      en: Toilet seat backrest
+    description:
+      ja: "仕様の列名: t_backrest"
+      en: 'Column name in the specification: t_backrest'
   - name: has_seat_handrail
-    title: 便座の手すり
-    description: "仕様の列名: t_handrail"
+    title:
+      ja: 便座の手すり
+      en: Toilet seat handrail
+    description:
+      ja: "仕様の列名: t_handrail"
+      en: 'Column name in the specification: t_handrail'
   - name: is_seat_handrail_movable
-    title: 便座の手すりの可動
-    description: "true が可動、false が固定。仕様の列名: t_mHandrai"
+    title:
+      ja: 便座の手すりの可動
+      en: Movable toilet seat handrail
+    description:
+      ja: "true が可動、false が固定。仕様の列名: t_mHandrai"
+      en: 'true means movable, false means fixed. Column name in the specification: t_mHandrai'
   - name: has_ostomate_equipment
-    title: オストメイト用設備
-    description: "仕様の列名: t_ostomate"
+    title:
+      ja: オストメイト用設備
+      en: Ostomate facilities
+    description:
+      ja: "仕様の列名: t_ostomate"
+      en: 'Column name in the specification: t_ostomate'
   - name: has_ostomate_hot_water
-    title: オストメイト用設備の温水対応
-    description: "仕様の列名: t_oWWater"
+    title:
+      ja: オストメイト用設備の温水対応
+      en: Hot water support in ostomate facilities
+    description:
+      ja: "仕様の列名: t_oWWater"
+      en: 'Column name in the specification: t_oWWater'
   - name: has_large_bed
-    title: 大型ベッド
-    description: "仕様の列名: t_largeBed"
+    title:
+      ja: 大型ベッド
+      en: Large bed
+    description:
+      ja: "仕様の列名: t_largeBed"
+      en: 'Column name in the specification: t_largeBed'
   - name: has_diaper_changing_table
-    title: 乳幼児用おむつ交換台
-    description: "仕様の列名: t_dTable"
+    title:
+      ja: 乳幼児用おむつ交換台
+      en: Infant diaper changing table
+    description:
+      ja: "仕様の列名: t_dTable"
+      en: 'Column name in the specification: t_dTable'
   - name: has_baby_chair
-    title: 乳幼児用椅子
-    description: "仕様の列名: t_bChair"
+    title:
+      ja: 乳幼児用椅子
+      en: Infant chair
+    description:
+      ja: "仕様の列名: t_bChair"
+      en: 'Column name in the specification: t_bChair'
   - name: has_child_toilet_seat
-    title: 幼児用補助便座
-    description: "仕様の列名: t_auxSeat"
+    title:
+      ja: 幼児用補助便座
+      en: Child auxiliary toilet seat
+    description:
+      ja: "仕様の列名: t_auxSeat"
+      en: 'Column name in the specification: t_auxSeat'
   - name: has_changing_board
-    title: 着替え台
-    description: "仕様の列名: t_cBoard"
+    title:
+      ja: 着替え台
+      en: Changing board
+    description:
+      ja: "仕様の列名: t_cBoard"
+      en: 'Column name in the specification: t_cBoard'
   - name: has_emergency_button
-    title: 呼出しボタン
-    description: "仕様の列名: t_eButton"
+    title:
+      ja: 呼出しボタン
+      en: Call button
+    description:
+      ja: "仕様の列名: t_eButton"
+      en: 'Column name in the specification: t_eButton'
   - name: has_braille_panel
-    title: 操作盤の点字による表示
-    description: "仕様の列名: t_bPanel"
+    title:
+      ja: 操作盤の点字による表示
+      en: Braille labels on control panel
+    description:
+      ja: "仕様の列名: t_bPanel"
+      en: 'Column name in the specification: t_bPanel'
   - name: has_raised_text_panel
-    title: 操作盤の文字の浮き彫り
-    description: "仕様の列名: t_tGPanel"
+    title:
+      ja: 操作盤の文字の浮き彫り
+      en: Embossed lettering on control panel
+    description:
+      ja: "仕様の列名: t_tGPanel"
+      en: 'Column name in the specification: t_tGPanel'
   - name: has_full_length_mirror
-    title: 鏡（姿見）
-    description: "仕様の列名: t_mirror"
+    title:
+      ja: 鏡（姿見）
+      en: Mirror (full-length)
+    description:
+      ja: "仕様の列名: t_mirror"
+      en: 'Column name in the specification: t_mirror'
   - name: faucet_type_code
-    title: 水栓金具
-    description: "1 レバー式、2 センサー式、3 その他。仕様の列名: t_fType"
+    title:
+      ja: 水栓金具
+      en: Faucet fittings
+    description:
+      ja: "1 レバー式、2 センサー式、3 その他。仕様の列名: t_fType"
+      en: '1 lever type, 2 sensor type, 3 other. Column name in the specification: t_fType'
     dimension: categorical
   - name: has_luggage_rack
-    title: 手荷物置き台
-    description: "仕様の列名: t_lRack"
+    title:
+      ja: 手荷物置き台
+      en: Baggage stand
+    description:
+      ja: "仕様の列名: t_lRack"
+      en: 'Column name in the specification: t_lRack'
   - name: has_hook
-    title: フック
-    description: "仕様の列名: t_hook"
+    title:
+      ja: フック
+      en: Hook
+    description:
+      ja: "仕様の列名: t_hook"
+      en: 'Column name in the specification: t_hook'
   - name: has_trash_can
-    title: ごみ箱
-    description: "仕様の列名: t_trashCan"
+    title:
+      ja: ごみ箱
+      en: Trash bin
+    description:
+      ja: "仕様の列名: t_trashCan"
+      en: 'Column name in the specification: t_trashCan'
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: deleted_at
-    title: データの削除日時
-    description: "仕様の列名: deletedAt"
+    title:
+      ja: データの削除日時
+      en: Data deletion date and time
+    description:
+      ja: "仕様の列名: deletedAt"
+      en: 'Column name in the specification: deletedAt'
   - name: geometry
-    title: ジオメトリ
-    description: "設備の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "設備の位置（経緯度）"
+      en: Location of the equipment (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

@@ -13,49 +13,109 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "仕様の列名: equipId"
+      en: 'Column name in the specification: equipId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: floor
-    title: 階数
+    title:
+      ja: 階数
+      en: Number of floors
   - name: wheelchair_spaces
-    title: 車椅子使用者用駐車施設の数
-    description: "仕様の列名: ps_wheelch"
+    title:
+      ja: 車椅子使用者用駐車施設の数
+      en: Number of wheelchair-accessible parking spaces
+    description:
+      ja: "仕様の列名: ps_wheelch"
+      en: 'Column name in the specification: ps_wheelch'
   - name: has_parking_system
-    title: 駐車場の精算システム
-    description: "仕様の列名: p_pSystem"
+    title:
+      ja: 駐車場の精算システム
+      en: Parking payment system
+    description:
+      ja: "仕様の列名: p_pSystem"
+      en: 'Column name in the specification: p_pSystem'
   - name: has_side_boarding_space
-    title: 側部乗降用スペース
-    description: "仕様の列名: pe_sSpace"
+    title:
+      ja: 側部乗降用スペース
+      en: Side boarding and alighting space
+    description:
+      ja: "仕様の列名: pe_sSpace"
+      en: 'Column name in the specification: pe_sSpace'
   - name: has_rear_boarding_space
-    title: 後部乗降用スペース
-    description: "仕様の列名: pe_rSpace"
+    title:
+      ja: 後部乗降用スペース
+      en: Rear boarding space
+    description:
+      ja: "仕様の列名: pe_rSpace"
+      en: 'Column name in the specification: pe_rSpace'
   - name: has_roof
-    title: 屋根・庇
-    description: "仕様の列名: pe_roof"
+    title:
+      ja: 屋根・庇
+      en: Roof and eaves
+    description:
+      ja: "仕様の列名: pe_roof"
+      en: 'Column name in the specification: pe_roof'
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: geometry
-    title: ジオメトリ
-    description: "設備の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "設備の位置（経緯度）"
+      en: Location of the equipment (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256
