@@ -13,55 +13,123 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "仕様の列名: equipId"
+      en: 'Column name in the specification: equipId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: floor
-    title: 階数
+    title:
+      ja: 階数
+      en: Number of floors
   - name: has_nursing_space
-    title: 授乳・搾乳のためのスペース
-    description: "仕様の列名: b_nSpace"
+    title:
+      ja: 授乳・搾乳のためのスペース
+      en: Space for breastfeeding and breast pumping
+    description:
+      ja: "仕様の列名: b_nSpace"
+      en: 'Column name in the specification: b_nSpace'
   - name: has_diaper_changing_table
-    title: おむつ交換台
-    description: "仕様の列名: b_dTable"
+    title:
+      ja: おむつ交換台
+      en: Diaper changing table
+    description:
+      ja: "仕様の列名: b_dTable"
+      en: 'Column name in the specification: b_dTable'
   - name: nursing_space_count
-    title: 授乳・搾乳スペースの数
-    description: "仕様の列名: b_nSCount"
+    title:
+      ja: 授乳・搾乳スペースの数
+      en: Number of breastfeeding and breast pumping spaces
+    description:
+      ja: "仕様の列名: b_nSCount"
+      en: 'Column name in the specification: b_nSCount'
   - name: diaper_changing_table_count
-    title: おむつ交換台の数
-    description: "仕様の列名: b_dTCount"
+    title:
+      ja: おむつ交換台の数
+      en: Number of diaper changing tables
+    description:
+      ja: "仕様の列名: b_dTCount"
+      en: 'Column name in the specification: b_dTCount'
   - name: has_water_heater
-    title: 給湯設備
-    description: "仕様の列名: b_wHeater"
+    title:
+      ja: 給湯設備
+      en: Hot water supply equipment
+    description:
+      ja: "仕様の列名: b_wHeater"
+      en: 'Column name in the specification: b_wHeater'
   - name: has_sink
-    title: シンク
-    description: "仕様の列名: b_sink"
+    title:
+      ja: シンク
+      en: Sink
+    description:
+      ja: "仕様の列名: b_sink"
+      en: 'Column name in the specification: b_sink'
   - name: has_diaper_trash_can
-    title: おむつ用ごみ箱
-    description: "仕様の列名: b_dTCan"
+    title:
+      ja: おむつ用ごみ箱
+      en: Diaper disposal bin
+    description:
+      ja: "仕様の列名: b_dTCan"
+      en: 'Column name in the specification: b_dTCan'
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: geometry
-    title: ジオメトリ
-    description: "設備の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "設備の位置（経緯度）"
+      en: Location of the equipment (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

@@ -13,30 +13,64 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (nwd_tokyo, etc.). Refers to areas.area_id
   - name: node_id
-    title: ノード ID
+    title:
+      ja: ノード ID
+      en: Node ID
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: ジオメトリ
-    description: "ノードの位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "ノードの位置（経緯度）"
+      en: Position of the node (longitude and latitude)
   - name: floor
-    title: 階層数
-    description: "屋外の地上は 0、ペデストリアンデッキ・歩道橋は 1、地下通路は -1。屋内は 1 階が 1、地下 1 階が -1。中間階は 0.5 刻み"
+    title:
+      ja: 階層数
+      en: Number of levels
+    description:
+      ja: "屋外の地上は 0、ペデストリアンデッキ・歩道橋は 1、地下通路は -1。屋内は 1 階が 1、地下 1 階が -1。中間階は 0.5 刻み"
+      en: Outdoor ground level is 0, pedestrian decks and footbridges are 1, underpasses are -1. Indoors, the 1st floor is 1 and the 1st basement floor is -1. Mezzanine floors are in steps of 0.5
   - name: elevation_m
-    title: 標高値
-    description: "メートル。小数第 1 位まで。仕様の列名: elevation"
+    title:
+      ja: 標高値
+      en: Elevation value
+    description:
+      ja: "メートル。小数第 1 位まで。仕様の列名: elevation"
+      en: 'Meters. To 1 decimal place. Column name in the specification: elevation'
   - name: indoor_outdoor_code
-    title: 施設内外区分
-    description: "1 施設外、2 施設内外の境界、3 施設内。仕様の列名: in_out"
+    title:
+      ja: 施設内外区分
+      en: Inside or outside facility category
+    description:
+      ja: "1 施設外、2 施設内外の境界、3 施設内。仕様の列名: in_out"
+      en: '1 outside facility, 2 boundary between inside and outside facility, 3 inside facility. Column name in the specification: in_out'
     dimension: categorical
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

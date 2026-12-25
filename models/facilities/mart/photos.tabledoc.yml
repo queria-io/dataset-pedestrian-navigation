@@ -13,45 +13,101 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: photo_id
-    title: 写真 ID
-    description: "仕様の列名: imageId"
+    title:
+      ja: 写真 ID
+      en: Photo ID
+    description:
+      ja: "仕様の列名: imageId"
+      en: 'Column name in the specification: imageId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "toilets・elevators・entrances・parking_spaces・nursing_rooms の equipment_id。仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "toilets・elevators・entrances・parking_spaces・nursing_rooms の equipment_id。仕様の列名: equipId"
+      en: 'equipment_id of toilets, elevators, entrances, parking_spaces, and nursing_rooms. Column name in the specification: equipId'
   - name: image_path
-    title: 画像のパス
-    description: "配布元の CSV にある images/ から始まる相対パス（池田市・豊中市）。仕様の列名: imagePath"
+    title:
+      ja: 画像のパス
+      en: Image path
+    description:
+      ja: "配布元の CSV にある images/ から始まる相対パス（池田市・豊中市）。仕様の列名: imagePath"
+      en: 'Relative path starting with images/ in the distributor''s CSV (Ikeda City, Toyonaka City). Column name in the specification: imagePath'
   - name: image_filename
-    title: 画像のファイル名
-    description: "仕様の列名: imageFilename"
+    title:
+      ja: 画像のファイル名
+      en: Image file name
+    description:
+      ja: "仕様の列名: imageFilename"
+      en: 'Column name in the specification: imageFilename'
   - name: image_url
-    title: 画像の URL
-    description: "東京都の写真の URL。仕様の列名: imageUrl"
+    title:
+      ja: 画像の URL
+      en: Image URL
+    description:
+      ja: "東京都の写真の URL。仕様の列名: imageUrl"
+      en: 'Tokyo Metropolis photo URL. Column name in the specification: imageUrl'
   - name: photo_date
-    title: 撮影日
-    description: "仕様の列名: photoDate"
+    title:
+      ja: 撮影日
+      en: Photo date
+    description:
+      ja: "仕様の列名: photoDate"
+      en: 'Column name in the specification: photoDate'
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: deleted_at
-    title: データの削除日時
-    description: "仕様の列名: deletedAt"
+    title:
+      ja: データの削除日時
+      en: Data deletion date and time
+    description:
+      ja: "仕様の列名: deletedAt"
+      en: 'Column name in the specification: deletedAt'
   - name: asset_sha256
-    title: 画像のアセット
-    description: 画像ファイルの sha256。画像を取り込んでいない写真（東京都）は NULL
+    title:
+      ja: 画像のアセット
+      en: Image asset
+    description:
+      ja: 画像ファイルの sha256。画像を取り込んでいない写真（東京都）は NULL
+      en: sha256 of the image file. NULL for photos whose images were not imported (Tokyo Metropolis)
     asset: true
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

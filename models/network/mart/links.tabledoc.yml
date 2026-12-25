@@ -21,201 +21,441 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（nwd_tokyo など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (nwd_tokyo, etc.). Refers to areas.area_id
   - name: link_id
-    title: リンク ID
-    description: "場所情報コードなど。同じ ID が重なる範囲の複数のデータに現れることがある"
+    title:
+      ja: リンク ID
+      en: Link ID
+    description:
+      ja: "場所情報コードなど。同じ ID が重なる範囲の複数のデータに現れることがある"
+      en: Place information code, etc. The same ID may appear in multiple datasets in overlapping extents
   - name: start_node_id
-    title: 起点ノード ID
-    description: "nodes.node_id。仕様の列名: start_id"
+    title:
+      ja: 起点ノード ID
+      en: Start node ID
+    description:
+      ja: "nodes.node_id。仕様の列名: start_id"
+      en: 'nodes.node_id. Column name in the specification: start_id'
   - name: end_node_id
-    title: 終点ノード ID
-    description: "nodes.node_id。仕様の列名: end_id"
+    title:
+      ja: 終点ノード ID
+      en: End node ID
+    description:
+      ja: "nodes.node_id。仕様の列名: end_id"
+      en: 'nodes.node_id. Column name in the specification: end_id'
   - name: length_m
-    title: リンク延長
-    description: "メートル。小数第 1 位まで。仕様の列名: distance"
+    title:
+      ja: リンク延長
+      en: Link length
+    description:
+      ja: "メートル。小数第 1 位まで。仕様の列名: distance"
+      en: 'Meters. To 1 decimal place. Column name in the specification: distance'
   - name: width_rank
-    title: 幅員のランク
-    description: "S・A・B・C・Z・X。S は 2m 以上、A は 1m 以上 2m 未満、C・Z は 1m 未満（Z は通行不可）、X は不明。仕様の列名: rank"
+    title:
+      ja: 幅員のランク
+      en: Road width rank
+    description:
+      ja: "S・A・B・C・Z・X。S は 2m 以上、A は 1m 以上 2m 未満、C・Z は 1m 未満（Z は通行不可）、X は不明。仕様の列名: rank"
+      en: 'S, A, B, C, Z, X. S is 2m or more, A is 1m or more and under 2m, C and Z are under 1m (Z is impassable), X is unknown. Column name in the specification: rank'
   - name: slope_rank
-    title: 縦断勾配のランク
-    description: "S 0%、A 5% 以下、B 5% 超 8% 以下、C 8% 超 18% 以下、Z 18% 超（通行不可）、X 不明。仕様の列名: rank"
+    title:
+      ja: 縦断勾配のランク
+      en: Longitudinal gradient rank
+    description:
+      ja: "S 0%、A 5% 以下、B 5% 超 8% 以下、C 8% 超 18% 以下、Z 18% 超（通行不可）、X 不明。仕様の列名: rank"
+      en: 'S 0%, A 5% or less, B over 5% to 8% or less, C over 8% to 18% or less, Z over 18% (impassable), X unknown. Column name in the specification: rank'
   - name: level_difference_rank
-    title: 段差のランク
-    description: "S 0cm、A 2cm 以下、B 2cm 超 5cm 以下、C 5cm 超 10cm 以下、Z 10cm 超（通行不可）、X 不明。仕様の列名: rank"
+    title:
+      ja: 段差のランク
+      en: Level difference rank
+    description:
+      ja: "S 0cm、A 2cm 以下、B 2cm 超 5cm 以下、C 5cm 超 10cm 以下、Z 10cm 超（通行不可）、X 不明。仕様の列名: rank"
+      en: 'S 0cm, A 2cm or less, B over 2cm to 5cm or less, C over 5cm to 10cm or less, Z over 10cm (impassable), X unknown. Column name in the specification: rank'
   - name: rank_method
-    title: ランクの設定方法
-    description: "幅員・縦断勾配・段差の順に 1 文字ずつ。1 現地調査、2 走行軌跡（例: 121）。仕様の列名: r_method"
+    title:
+      ja: ランクの設定方法
+      en: Rank setting method
+    description:
+      ja: "幅員・縦断勾配・段差の順に 1 文字ずつ。1 現地調査、2 走行軌跡（例: 121）。仕様の列名: r_method"
+      en: 'One character each in the order of width, longitudinal slope, and step. 1 field survey, 2 travel trajectory (e.g., 121). Column name in the specification: r_method'
   - name: updated_date
-    title: リンクの作成・更新日
-    description: "仕様の列名: maint_date"
+    title:
+      ja: リンクの作成・更新日
+      en: Link creation and update date
+    description:
+      ja: "仕様の列名: maint_date"
+      en: 'Column name in the specification: maint_date'
   - name: route_structure_code
-    title: 経路の構造
-    description: "1 車道と歩道の物理的な分離あり、2 分離なし、3 横断歩道、4 横断歩道の路面標示の無い道路の横断部、5 地下通路、6 歩道橋、7 施設内通路、8 その他、99 不明。仕様の列名: rt_struct"
+    title:
+      ja: 経路の構造
+      en: Route structure
+    description:
+      ja: "1 車道と歩道の物理的な分離あり、2 分離なし、3 横断歩道、4 横断歩道の路面標示の無い道路の横断部、5 地下通路、6 歩道橋、7 施設内通路、8 その他、99 不明。仕様の列名: rt_struct"
+      en: '1 roadway and sidewalk physically separated, 2 not separated, 3 pedestrian crossing, 4 road crossing without crosswalk markings, 5 underpass, 6 pedestrian bridge, 7 passage inside a facility, 8 other, 99 unknown. Column name in the specification: rt_struct'
     dimension: categorical
   - name: route_type_code
-    title: 経路の種別
-    description: "1 対応する属性情報なし、2 動く歩道、3 踏切、4 エレベーター、5 エスカレーター、6 階段、7 スロープ、99 不明。仕様の列名: route_type"
+    title:
+      ja: 経路の種別
+      en: Route type
+    description:
+      ja: "1 対応する属性情報なし、2 動く歩道、3 踏切、4 エレベーター、5 エスカレーター、6 階段、7 スロープ、99 不明。仕様の列名: route_type"
+      en: '1 no corresponding attribute information, 2 moving walkway, 3 level crossing, 4 elevator, 5 escalator, 6 stairs, 7 ramp, 99 unknown. Column name in the specification: route_type'
     dimension: categorical
   - name: direction_code
-    title: 方向性
-    description: "1 両方向、2 起点から終点の方向、3 終点から起点の方向、99 不明。仕様の列名: direction"
+    title:
+      ja: 方向性
+      en: Directionality
+    description:
+      ja: "1 両方向、2 起点から終点の方向、3 終点から起点の方向、99 不明。仕様の列名: direction"
+      en: '1 both directions, 2 direction from start point to end point, 3 direction from end point to start point, 99 unknown. Column name in the specification: direction'
     dimension: categorical
   - name: width_code
-    title: 幅員
-    description: "リンク内の最小の幅員。1 1.0m 未満、2 1.0m 以上 2.0m 未満、3 2.0m 以上 3.0m 未満、4 3.0m 以上、99 不明。仕様の列名: width"
+    title:
+      ja: 幅員
+      en: Road width
+    description:
+      ja: "リンク内の最小の幅員。1 1.0m 未満、2 1.0m 以上 2.0m 未満、3 2.0m 以上 3.0m 未満、4 3.0m 以上、99 不明。仕様の列名: width"
+      en: 'Smallest width within the link. 1 less than 1.0m, 2 1.0m or more and less than 2.0m, 3 2.0m or more and less than 3.0m, 4 3.0m or more, 99 unknown. Column name in the specification: width'
     dimension: categorical
   - name: longitudinal_slope_code
-    title: 縦断勾配
-    description: "リンク内の最大の縦断勾配。1 0%、2 0% 超 5% 以下、3 5% 超 8% 以下（起点より終点が高い）、4 同（低い）、5 8% 超 18% 以下（高い）、6 同（低い）、7 18% 超（高い）、8 同（低い）、99 不明。仕様の列名: vtcl_slope"
+    title:
+      ja: 縦断勾配
+      en: Longitudinal gradient
+    description:
+      ja: "リンク内の最大の縦断勾配。1 0%、2 0% 超 5% 以下、3 5% 超 8% 以下（起点より終点が高い）、4 同（低い）、5 8% 超 18% 以下（高い）、6 同（低い）、7 18% 超（高い）、8 同（低い）、99 不明。仕様の列名: vtcl_slope"
+      en: 'Largest longitudinal slope within the link. 1 0%, 2 over 0% up to 5%, 3 over 5% up to 8% (end point higher than start point), 4 same (lower), 5 over 8% up to 18% (higher), 6 same (lower), 7 over 18% (higher), 8 same (lower), 99 unknown. Column name in the specification: vtcl_slope'
     dimension: categorical
   - name: level_difference_code
-    title: 段差
-    description: "リンク内の最大の段差。1 0cm、2 2cm 以下、3 2cm 超 5cm 以下、4 5cm 超 10cm 以下、5 10cm 超、99 不明。仕様の列名: lev_diff"
+    title:
+      ja: 段差
+      en: Level difference
+    description:
+      ja: "リンク内の最大の段差。1 0cm、2 2cm 以下、3 2cm 超 5cm 以下、4 5cm 超 10cm 以下、5 10cm 超、99 不明。仕様の列名: lev_diff"
+      en: 'Largest level difference within the link. 1 0cm, 2 2cm or less, 3 over 2cm up to 5cm, 4 over 5cm up to 10cm, 5 over 10cm, 99 unknown. Column name in the specification: lev_diff'
     dimension: categorical
   - name: pedestrian_signal_code
-    title: 歩行者用信号機の有無
-    description: "1 なし、2 歩車分離式、3 押しボタン式、4 これら以外の信号機、99 不明。仕様の列名: tfc_signal"
+    title:
+      ja: 歩行者用信号機の有無
+      en: Presence of pedestrian signal
+    description:
+      ja: "1 なし、2 歩車分離式、3 押しボタン式、4 これら以外の信号機、99 不明。仕様の列名: tfc_signal"
+      en: '1 none, 2 pedestrian-vehicle separation phasing, 3 push-button, 4 signals other than these, 99 unknown. Column name in the specification: tfc_signal'
     dimension: categorical
   - name: pedestrian_signal_type_code
-    title: 歩行者用信号機の種別
-    description: "1 音響設備なし、2 音響設備あり（音響用押しボタンなし）、3 音響設備あり（押しボタンあり）、99 不明。仕様の列名: tfc_s_type"
+    title:
+      ja: 歩行者用信号機の種別
+      en: Type of pedestrian signal
+    description:
+      ja: "1 音響設備なし、2 音響設備あり（音響用押しボタンなし）、3 音響設備あり（押しボタンあり）、99 不明。仕様の列名: tfc_s_type"
+      en: '1 no acoustic signal equipment, 2 acoustic signal equipment present (no push button for sound), 3 acoustic signal equipment present (with push button), 99 unknown. Column name in the specification: tfc_s_type'
     dimension: categorical
   - name: tactile_paving_code
-    title: 視覚障害者誘導用ブロック等の有無
-    description: "1 なし、2 あり、99 不明。仕様の列名: brail_tile"
+    title:
+      ja: 視覚障害者誘導用ブロック等の有無
+      en: Presence of tactile paving etc. for visually impaired people
+    description:
+      ja: "1 なし、2 あり、99 不明。仕様の列名: brail_tile"
+      en: '1 absent, 2 present, 99 unknown. Column name in the specification: brail_tile'
     dimension: categorical
   - name: elevator_code
-    title: エレベーターの種別
-    description: "1 なし、2 あり（バリアフリー対応なし）、3 あり（車椅子使用者対応）、4 あり（視覚障害者対応）、5 あり（車椅子使用者・視覚障害者対応）、99 不明。仕様の列名: elevator"
+    title:
+      ja: エレベーターの種別
+      en: Elevator type
+    description:
+      ja: "1 なし、2 あり（バリアフリー対応なし）、3 あり（車椅子使用者対応）、4 あり（視覚障害者対応）、5 あり（車椅子使用者・視覚障害者対応）、99 不明。仕様の列名: elevator"
+      en: '1 absent, 2 present (no barrier-free features), 3 present (wheelchair accessible), 4 present (supports the visually impaired), 5 present (supports wheelchair users and the visually impaired), 99 unknown. Column name in the specification: elevator'
     dimension: categorical
   - name: roof_code
-    title: 屋根の有無
-    description: "1 なし、2 あり、99 不明。仕様の列名: roof"
+    title:
+      ja: 屋根の有無
+      en: Presence of roof
+    description:
+      ja: "1 なし、2 あり、99 不明。仕様の列名: roof"
+      en: '1 absent, 2 present, 99 unknown. Column name in the specification: roof'
     dimension: categorical
   - name: service_start_time
-    title: 供用開始時刻
-    description: "供用時間に制限があるリンクの開始時刻（HHMM。先頭の 0 が無いことがある）。99 は不明。仕様の列名: start_time"
+    title:
+      ja: 供用開始時刻
+      en: Service start time
+    description:
+      ja: "供用時間に制限があるリンクの開始時刻（HHMM。先頭の 0 が無いことがある）。99 は不明。仕様の列名: start_time"
+      en: 'Start time of a link with restricted service hours (HHMM; the leading 0 may be missing). 99 means unknown. Column name in the specification: start_time'
   - name: service_end_time
-    title: 供用終了時刻
-    description: "HHMM。99 は不明。仕様の列名: end_time"
+    title:
+      ja: 供用終了時刻
+      en: Service end time
+    description:
+      ja: "HHMM。99 は不明。仕様の列名: end_time"
+      en: 'HHMM. 99 is unknown. Column name in the specification: end_time'
   - name: service_start_date
-    title: 供用開始日
-    description: "供用前のリンクの開始日。表記は元のまま（2018/7/1 など）。99 は不明。仕様の列名: start_date"
+    title:
+      ja: 供用開始日
+      en: Service start date
+    description:
+      ja: "供用前のリンクの開始日。表記は元のまま（2018/7/1 など）。99 は不明。仕様の列名: start_date"
+      en: 'Start date of a link before it enters service. Notation as in the source (2018/7/1 etc.). 99 means unknown. Column name in the specification: start_date'
   - name: service_end_date
-    title: 供用終了日
-    description: "供用終了が予定されているリンクの終了日。99 は不明。仕様の列名: end_date"
+    title:
+      ja: 供用終了日
+      en: Service end date
+    description:
+      ja: "供用終了が予定されているリンクの終了日。99 は不明。仕様の列名: end_date"
+      en: 'End date of a link scheduled to end service. 99 means unknown. Column name in the specification: end_date'
   - name: closed_weekdays
-    title: 供用制限曜日
-    description: "通行できない曜日を 1（月）〜7（日）の数字で小さい順に並べる。99 は不明。仕様の列名: no_serv_d"
+    title:
+      ja: 供用制限曜日
+      en: Days of the week with restricted service
+    description:
+      ja: "通行できない曜日を 1（月）〜7（日）の数字で小さい順に並べる。99 は不明。仕様の列名: no_serv_d"
+      en: 'Days of the week on which passage is not allowed, listed in ascending order as numbers 1 (Monday) to 7 (Sunday). 99 is unknown. Column name in the specification: no_serv_d'
   - name: access_restriction_code
-    title: 通行制限
-    description: "1 自由に通行できる、2 通り抜けが好ましくない（私有地など）、3 料金の支払いが必要、99 不明。仕様の列名: tfc_restr"
+    title:
+      ja: 通行制限
+      en: Traffic restriction
+    description:
+      ja: "1 自由に通行できる、2 通り抜けが好ましくない（私有地など）、3 料金の支払いが必要、99 不明。仕様の列名: tfc_restr"
+      en: '1 free passage, 2 through passage discouraged (private land etc.), 3 payment of a fee required, 99 unknown. Column name in the specification: tfc_restr'
     dimension: categorical
   - name: min_width_m
-    title: 幅員の最小値
-    description: "メートル。小数第 1 位まで。仕様の列名: w_min"
+    title:
+      ja: 幅員の最小値
+      en: Minimum road width
+    description:
+      ja: "メートル。小数第 1 位まで。仕様の列名: w_min"
+      en: 'Meters. To 1 decimal place. Column name in the specification: w_min'
   - name: min_width_latitude
-    title: 最小幅員の箇所の緯度
-    description: "仕様の列名: w_min_lat"
+    title:
+      ja: 最小幅員の箇所の緯度
+      en: Latitude of the narrowest road width
+    description:
+      ja: "仕様の列名: w_min_lat"
+      en: 'Column name in the specification: w_min_lat'
   - name: min_width_longitude
-    title: 最小幅員の箇所の経度
-    description: "仕様の列名: w_min_lon"
+    title:
+      ja: 最小幅員の箇所の経度
+      en: Longitude of the narrowest road width
+    description:
+      ja: "仕様の列名: w_min_lon"
+      en: 'Column name in the specification: w_min_lon'
   - name: max_longitudinal_slope
-    title: 縦断勾配の最大値
-    description: "%。仕様の列名: vSlope_max"
+    title:
+      ja: 縦断勾配の最大値
+      en: Maximum longitudinal gradient
+    description:
+      ja: "%。仕様の列名: vSlope_max"
+      en: '%. Column name in the specification: vSlope_max'
   - name: max_longitudinal_slope_latitude
-    title: 縦断勾配が最大の箇所の緯度
-    description: "仕様の列名: vSlope_lat"
+    title:
+      ja: 縦断勾配が最大の箇所の緯度
+      en: Latitude of the point with the maximum longitudinal gradient
+    description:
+      ja: "仕様の列名: vSlope_lat"
+      en: 'Column name in the specification: vSlope_lat'
   - name: max_longitudinal_slope_longitude
-    title: 縦断勾配が最大の箇所の経度
-    description: "仕様の列名: vSlope_lon"
+    title:
+      ja: 縦断勾配が最大の箇所の経度
+      en: Longitude of the point with the maximum longitudinal gradient
+    description:
+      ja: "仕様の列名: vSlope_lon"
+      en: 'Column name in the specification: vSlope_lon'
   - name: max_cross_slope
-    title: 横断勾配の最大値
-    description: "%。仕様の列名: hSlope_max"
+    title:
+      ja: 横断勾配の最大値
+      en: Maximum cross slope
+    description:
+      ja: "%。仕様の列名: hSlope_max"
+      en: '%. Column name in the specification: hSlope_max'
   - name: max_cross_slope_latitude
-    title: 横断勾配が最大の箇所の緯度
-    description: "仕様の列名: hSlope_lat"
+    title:
+      ja: 横断勾配が最大の箇所の緯度
+      en: Latitude of the point with the largest cross slope
+    description:
+      ja: "仕様の列名: hSlope_lat"
+      en: 'Column name in the specification: hSlope_lat'
   - name: max_cross_slope_longitude
-    title: 横断勾配が最大の箇所の経度
-    description: "仕様の列名: hSlope_lon"
+    title:
+      ja: 横断勾配が最大の箇所の経度
+      en: Longitude of the point with the largest cross slope
+    description:
+      ja: "仕様の列名: hSlope_lon"
+      en: 'Column name in the specification: hSlope_lon'
   - name: surface_condition_code
-    title: 路面状況
-    description: "1 車椅子の通行に支障なし、2 支障あり、99 不明。仕様の列名: condition"
+    title:
+      ja: 路面状況
+      en: Road surface condition
+    description:
+      ja: "1 車椅子の通行に支障なし、2 支障あり、99 不明。仕様の列名: condition"
+      en: '1 no obstacle to wheelchair passage, 2 obstacle present, 99 unknown. Column name in the specification: condition'
     dimension: categorical
   - name: max_level_difference
-    title: 段差の最大値
-    description: "cm。仕様の列名: levDif_max"
+    title:
+      ja: 段差の最大値
+      en: Maximum level difference
+    description:
+      ja: "cm。仕様の列名: levDif_max"
+      en: 'cm. Column name in the specification: levDif_max'
   - name: max_level_difference_latitude
-    title: 最大段差の箇所の緯度
-    description: "仕様の列名: levDif_lat"
+    title:
+      ja: 最大段差の箇所の緯度
+      en: Latitude of the largest level difference
+    description:
+      ja: "仕様の列名: levDif_lat"
+      en: 'Column name in the specification: levDif_lat'
   - name: max_level_difference_longitude
-    title: 最大段差の箇所の経度
-    description: "仕様の列名: levDif_lon"
+    title:
+      ja: 最大段差の箇所の経度
+      en: Longitude of the largest level difference
+    description:
+      ja: "仕様の列名: levDif_lon"
+      en: 'Column name in the specification: levDif_lon'
   - name: stair_count
-    title: 階段の段数
-    description: "経路の種別が階段のリンクだけ。仕様の列名: stair"
+    title:
+      ja: 階段の段数
+      en: Number of stair steps
+    description:
+      ja: "経路の種別が階段のリンクだけ。仕様の列名: stair"
+      en: 'Only links whose path type is stairs. Column name in the specification: stair'
   - name: handrail_code
-    title: 手すり
-    description: "方向は起点側から見る。1 なし、2 右側にあり、3 左側にあり、4 両側にあり、99 不明。仕様の列名: handrail"
+    title:
+      ja: 手すり
+      en: Handrail
+    description:
+      ja: "方向は起点側から見る。1 なし、2 右側にあり、3 左側にあり、4 両側にあり、99 不明。仕様の列名: handrail"
+      en: 'Direction is seen from the start point side. 1 none, 2 on the right, 3 on the left, 4 on both sides, 99 unknown. Column name in the specification: handrail'
     dimension: categorical
   - name: open_ditch_code
-    title: 蓋のない溝・水路の有無
-    description: "1 なし、2 あり、99 不明。仕様の列名: waterway"
+    title:
+      ja: 蓋のない溝・水路の有無
+      en: Presence of uncovered ditches or channels
+    description:
+      ja: "1 なし、2 あり、99 不明。仕様の列名: waterway"
+      en: '1 absent, 2 present, 99 unknown. Column name in the specification: waterway'
     dimension: categorical
   - name: bus_stop_code
-    title: バス停の有無
-    description: "1 なし、2 あり、99 不明。仕様の列名: bus_stop"
+    title:
+      ja: バス停の有無
+      en: Presence of bus stop
+    description:
+      ja: "1 なし、2 あり、99 不明。仕様の列名: bus_stop"
+      en: '1 absent, 2 present, 99 unknown. Column name in the specification: bus_stop'
     dimension: categorical
   - name: bus_stop_latitude
-    title: バス停の緯度
-    description: "仕様の列名: bus_s_lat"
+    title:
+      ja: バス停の緯度
+      en: Bus stop latitude
+    description:
+      ja: "仕様の列名: bus_s_lat"
+      en: 'Column name in the specification: bus_s_lat'
   - name: bus_stop_longitude
-    title: バス停の経度
-    description: "仕様の列名: bus_s_lon"
+    title:
+      ja: バス停の経度
+      en: Bus stop longitude
+    description:
+      ja: "仕様の列名: bus_s_lon"
+      en: 'Column name in the specification: bus_s_lon'
   - name: auxiliary_facility_code
-    title: 補助施設の設置状況
-    description: "1 なし、2 車椅子ステップ付きエスカレーター、3 階段昇降機、4 段差解消機、5 音声案内装置、6 その他、99 不明。仕様の列名: facility"
+    title:
+      ja: 補助施設の設置状況
+      en: Installation status of supplementary facility
+    description:
+      ja: "1 なし、2 車椅子ステップ付きエスカレーター、3 階段昇降機、4 段差解消機、5 音声案内装置、6 その他、99 不明。仕様の列名: facility"
+      en: '1 none, 2 escalator with wheelchair step, 3 stair lift, 4 vertical platform lift, 5 audio guidance device, 6 other, 99 unknown. Column name in the specification: facility'
     dimension: categorical
   - name: auxiliary_facility_latitude
-    title: 補助施設の緯度
-    description: "仕様の列名: facil_lat"
+    title:
+      ja: 補助施設の緯度
+      en: Latitude of supplementary facility
+    description:
+      ja: "仕様の列名: facil_lat"
+      en: 'Column name in the specification: facil_lat'
   - name: auxiliary_facility_longitude
-    title: 補助施設の経度
-    description: "仕様の列名: facil_lon"
+    title:
+      ja: 補助施設の経度
+      en: Longitude of supplementary facility
+    description:
+      ja: "仕様の列名: facil_lon"
+      en: 'Column name in the specification: facil_lon'
   - name: elevator_latitude
-    title: エレベーターの緯度
-    description: "仕様の列名: elev_lat"
+    title:
+      ja: エレベーターの緯度
+      en: Elevator latitude
+    description:
+      ja: "仕様の列名: elev_lat"
+      en: 'Column name in the specification: elev_lat'
   - name: elevator_longitude
-    title: エレベーターの経度
-    description: "仕様の列名: elev_lon"
+    title:
+      ja: エレベーターの経度
+      en: Elevator longitude
+    description:
+      ja: "仕様の列名: elev_lon"
+      en: 'Column name in the specification: elev_lon'
   - name: door_type_code
-    title: 扉の種類
-    description: "1 なし、2 自動ドア、3 自動ドア（押しボタン式）、4 手動式引戸、5 手動式開戸、6 回転ドア、7 その他、99 不明。仕様の列名: door_type"
+    title:
+      ja: 扉の種類
+      en: Door type
+    description:
+      ja: "1 なし、2 自動ドア、3 自動ドア（押しボタン式）、4 手動式引戸、5 手動式開戸、6 回転ドア、7 その他、99 不明。仕様の列名: door_type"
+      en: '1 none, 2 automatic door, 3 automatic door (push-button), 4 manual sliding door, 5 manual hinged door, 6 revolving door, 7 other, 99 unknown. Column name in the specification: door_type'
     dimension: categorical
   - name: pedestrian_signal_latitude
-    title: 信号の緯度
-    description: "仕様の列名: tfc_s_lat"
+    title:
+      ja: 信号の緯度
+      en: Traffic signal latitude
+    description:
+      ja: "仕様の列名: tfc_s_lat"
+      en: 'Column name in the specification: tfc_s_lat'
   - name: pedestrian_signal_longitude
-    title: 信号の経度
-    description: "仕様の列名: tfc_s_lon"
+    title:
+      ja: 信号の経度
+      en: Traffic signal longitude
+    description:
+      ja: "仕様の列名: tfc_s_lon"
+      en: 'Column name in the specification: tfc_s_lon'
   - name: daily_traffic_volume
-    title: 日交通量
-    description: "センサスの対象区間だけ。仕様の列名: day_trfc"
+    title:
+      ja: 日交通量
+      en: Daily traffic volume
+    description:
+      ja: "センサスの対象区間だけ。仕様の列名: day_trfc"
+      en: 'Census target sections only. Column name in the specification: day_trfc'
   - name: main_user_code
-    title: 主な利用者
-    description: "1 歩行者、2 車両、99 不明。仕様の列名: main_user"
+    title:
+      ja: 主な利用者
+      en: Main users
+    description:
+      ja: "1 歩行者、2 車両、99 不明。仕様の列名: main_user"
+      en: '1 pedestrians, 2 vehicles, 99 unknown. Column name in the specification: main_user'
     dimension: categorical
   - name: street_name
-    title: 通り名称または交差点名称
-    description: "通称名があるとき。リンクが交差点のときは交差点名。99 は不明。仕様の列名: st_name"
+    title:
+      ja: 通り名称または交差点名称
+      en: Street name or intersection name
+    description:
+      ja: "通称名があるとき。リンクが交差点のときは交差点名。99 は不明。仕様の列名: st_name"
+      en: 'When there is a common name. The intersection name when the link is an intersection. 99 is unknown. Column name in the specification: st_name'
   - name: geometry
-    title: ジオメトリ
-    description: "起点と終点のノードの位置を結んだ線（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "起点と終点のノードの位置を結んだ線（経緯度）"
+      en: Line connecting the positions of the origin and destination nodes (longitude/latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

@@ -13,40 +13,90 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: hours_id
-    title: 利用時間 ID
-    description: "仕様の列名: hoursId"
+    title:
+      ja: 利用時間 ID
+      en: Hours of use ID
+    description:
+      ja: "仕様の列名: hoursId"
+      en: 'Column name in the specification: hoursId'
   - name: facility_id
-    title: 施設 ID
-    description: "facilities.facility_id。仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "facilities.facility_id。仕様の列名: facilId"
+      en: 'facilities.facility_id. Column name in the specification: facilId'
   - name: equipment_id
-    title: バリアフリー設備 ID
-    description: "toilets.equipment_id。仕様の列名: equipId"
+    title:
+      ja: バリアフリー設備 ID
+      en: Barrier-free facility ID
+    description:
+      ja: "toilets.equipment_id。仕様の列名: equipId"
+      en: 'toilets.equipment_id. Column name in the specification: equipId'
   - name: valid_from
-    title: 定義開始日
-    description: "適用期間の初日（YYYY-MM-DD、毎年なら MM-DD）。無ければ NULL。仕様の列名: from"
+    title:
+      ja: 定義開始日
+      en: Definition start date
+    description:
+      ja: "適用期間の初日（YYYY-MM-DD、毎年なら MM-DD）。無ければ NULL。仕様の列名: from"
+      en: 'First day of the application period (YYYY-MM-DD, or MM-DD if every year). NULL if none. Column name in the specification: from'
   - name: valid_through
-    title: 定義終了日
-    description: "適用期間の末日。無ければ NULL。仕様の列名: through"
+    title:
+      ja: 定義終了日
+      en: Definition end date
+    description:
+      ja: "適用期間の末日。無ければ NULL。仕様の列名: through"
+      en: 'Last day of the application period. NULL if none. Column name in the specification: through'
   - name: hours
-    title: 利用時間
-    description: "「曜日 時間」の組を ; で区切る。例: 月 09:30-17:30;火 09:30-17:30"
+    title:
+      ja: 利用時間
+      en: Hours of use
+    description:
+      ja: "「曜日 時間」の組を ; で区切る。例: 月 09:30-17:30;火 09:30-17:30"
+      en: 'Pairs of "曜日 時間" (day of week and time) separated by ;. Example: "月 09:30-17:30;火 09:30-17:30" (Mon 09:30-17:30; Tue 09:30-17:30)'
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: deleted_at
-    title: データの削除日時
-    description: "仕様の列名: deletedAt"
+    title:
+      ja: データの削除日時
+      en: Data deletion date and time
+    description:
+      ja: "仕様の列名: deletedAt"
+      en: 'Column name in the specification: deletedAt'
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256

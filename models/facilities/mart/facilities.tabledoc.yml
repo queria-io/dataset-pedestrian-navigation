@@ -21,187 +21,429 @@ licenses:
   - JP-PDL-1.0
 columns:
   - name: area_id
-    title: 地域 ID
-    description: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+    title:
+      ja: 地域 ID
+      en: Area ID
+    description:
+      ja: "ほこナビのカタログのパッケージ名（facility_toyonaka など）。areas.area_id を指す"
+      en: Package name in the Hoko-navi catalog (facility_toyonaka, etc.). Refers to areas.area_id
   - name: facility_id
-    title: 施設 ID
-    description: "仕様の列名: facilId"
+    title:
+      ja: 施設 ID
+      en: Facility ID
+    description:
+      ja: "仕様の列名: facilId"
+      en: 'Column name in the specification: facilId'
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: "6 桁。仕様の列名: lgCode"
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: "6 桁。仕様の列名: lgCode"
+      en: '6 digits. Column name in the specification: lgCode'
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称（カナ）
-    description: "仕様の列名: nameKana"
+    title:
+      ja: 名称（カナ）
+      en: Name (kana)
+    description:
+      ja: "仕様の列名: nameKana"
+      en: 'Column name in the specification: nameKana'
   - name: full_address
-    title: 所在地
-    description: "都道府県から建物名まで。仕様の列名: address"
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: "都道府県から建物名まで。仕様の列名: address"
+      en: 'From prefecture to building name. Column name in the specification: address'
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: phone_number
-    title: 電話番号
-    description: "仕様の列名: phone"
+    title:
+      ja: 電話番号
+      en: Phone number
+    description:
+      ja: "仕様の列名: phone"
+      en: 'Column name in the specification: phone'
   - name: facility_type_code
-    title: 施設種別
-    description: "1 官公庁等、2 教育・文化施設等、3 医療施設、4 保健・福祉施設、5 商業施設、6 宿泊施設、7 公園・運動施設、8 観光施設、9 交通施設、10 公共トイレ（単体）、99 その他。仕様の列名: type"
+    title:
+      ja: 施設種別
+      en: Facility type
+    description:
+      ja: "1 官公庁等、2 教育・文化施設等、3 医療施設、4 保健・福祉施設、5 商業施設、6 宿泊施設、7 公園・運動施設、8 観光施設、9 交通施設、10 公共トイレ（単体）、99 その他。仕様の列名: type"
+      en: '1 government offices etc., 2 educational and cultural facilities etc., 3 medical facilities, 4 health and welfare facilities, 5 commercial facilities, 6 accommodation facilities, 7 parks and sports facilities, 8 tourist facilities, 9 transport facilities, 10 public toilet (standalone), 99 other. Column name in the specification: type'
     dimension: categorical
   - name: has_handrail
-    title: 手すり
-    description: "仕様の列名: a_handrail"
+    title:
+      ja: 手すり
+      en: Handrail
+    description:
+      ja: "仕様の列名: a_handrail"
+      en: 'Column name in the specification: a_handrail'
   - name: has_elevator
-    title: エレベーター
-    description: "仕様の列名: a_elevator"
+    title:
+      ja: エレベーター
+      en: Elevator
+    description:
+      ja: "仕様の列名: a_elevator"
+      en: 'Column name in the specification: a_elevator'
   - name: has_wheelchair_accessible_elevator
-    title: 車椅子使用者対応エレベーター
-    description: "仕様の列名: a_eWheelch"
+    title:
+      ja: 車椅子使用者対応エレベーター
+      en: Wheelchair-accessible elevator
+    description:
+      ja: "仕様の列名: a_eWheelch"
+      en: 'Column name in the specification: a_eWheelch'
   - name: has_visually_impaired_accessible_elevator
-    title: 視覚障害者対応エレベーター
-    description: "仕様の列名: a_eVImpair"
+    title:
+      ja: 視覚障害者対応エレベーター
+      en: Elevator for visually impaired people
+    description:
+      ja: "仕様の列名: a_eVImpair"
+      en: 'Column name in the specification: a_eVImpair'
   - name: has_wheelchair_lift
-    title: 段差解消機
-    description: "仕様の列名: a_wLift"
+    title:
+      ja: 段差解消機
+      en: Step lift
+    description:
+      ja: "仕様の列名: a_wLift"
+      en: 'Column name in the specification: a_wLift'
   - name: has_escalator
-    title: エスカレーター
-    description: "仕様の列名: a_escalato"
+    title:
+      ja: エスカレーター
+      en: Escalator
+    description:
+      ja: "仕様の列名: a_escalato"
+      en: 'Column name in the specification: a_escalato'
   - name: has_wheelchair_accessible_escalator
-    title: 車椅子使用者対応エスカレーター
-    description: "池田市の CSV にだけある列。仕様の列名: a_eWheelc2"
+    title:
+      ja: 車椅子使用者対応エスカレーター
+      en: Wheelchair-accessible escalator
+    description:
+      ja: "池田市の CSV にだけある列。仕様の列名: a_eWheelc2"
+      en: 'Column that exists only in the Ikeda City CSV. Column name in the specification: a_eWheelc2'
   - name: has_escalator_voice_guidance
-    title: エスカレーターの音声案内
-    description: "仕様の列名: a_eVGuide"
+    title:
+      ja: エスカレーターの音声案内
+      en: Escalator voice guidance
+    description:
+      ja: "仕様の列名: a_eVGuide"
+      en: 'Column name in the specification: a_eVGuide'
   - name: has_toilet
-    title: トイレ
-    description: "仕様の列名: t_toilet"
+    title:
+      ja: トイレ
+      en: Toilet
+    description:
+      ja: "仕様の列名: t_toilet"
+      en: 'Column name in the specification: t_toilet'
   - name: has_wheelchair_accessible_toilet
-    title: 車椅子使用者用トイレ
-    description: "仕様の列名: t_wheelcha"
+    title:
+      ja: 車椅子使用者用トイレ
+      en: Wheelchair-accessible toilet
+    description:
+      ja: "仕様の列名: t_wheelcha"
+      en: 'Column name in the specification: t_wheelcha'
   - name: has_ostomate_toilet
-    title: オストメイト用設備設置トイレ
-    description: "仕様の列名: t_ostomate"
+    title:
+      ja: オストメイト用設備設置トイレ
+      en: Toilet with ostomate facilities
+    description:
+      ja: "仕様の列名: t_ostomate"
+      en: 'Column name in the specification: t_ostomate'
   - name: has_toilet_with_diaper_changing_table
-    title: 乳幼児用おむつ交換台設置トイレ
-    description: "仕様の列名: t_dTable"
+    title:
+      ja: 乳幼児用おむつ交換台設置トイレ
+      en: Toilet with infant diaper changing table
+    description:
+      ja: "仕様の列名: t_dTable"
+      en: 'Column name in the specification: t_dTable'
   - name: has_toilet_with_baby_chair
-    title: 乳幼児用椅子設置トイレ
-    description: "仕様の列名: t_bChair"
+    title:
+      ja: 乳幼児用椅子設置トイレ
+      en: Toilet with infant chair
+    description:
+      ja: "仕様の列名: t_bChair"
+      en: 'Column name in the specification: t_bChair'
   - name: has_toilet_with_large_bed
-    title: 大型ベッド設置トイレ
-    description: "仕様の列名: t_largeBed"
+    title:
+      ja: 大型ベッド設置トイレ
+      en: Toilet with large bed
+    description:
+      ja: "仕様の列名: t_largeBed"
+      en: 'Column name in the specification: t_largeBed'
   - name: has_tactile_paving
-    title: 視覚障害者誘導用ブロック
-    description: "仕様の列名: v_bBlocks"
+    title:
+      ja: 視覚障害者誘導用ブロック
+      en: Tactile paving for visually impaired people
+    description:
+      ja: "仕様の列名: v_bBlocks"
+      en: 'Column name in the specification: v_bBlocks'
   - name: information_desk_code
-    title: 案内所
-    description: "1 あり（手話対応可）、2 あり（手話対応不可）、3 なし。仕様の列名: v_infoDesk"
+    title:
+      ja: 案内所
+      en: Information desk
+    description:
+      ja: "1 あり（手話対応可）、2 あり（手話対応不可）、3 なし。仕様の列名: v_infoDesk"
+      en: '1 present (sign language available), 2 present (sign language not available), 3 absent. Column name in the specification: v_infoDesk'
     dimension: categorical
   - name: has_information_board_for_visually_impaired
-    title: 視覚障害者対応の案内板
-    description: "仕様の列名: v_iBoard"
+    title:
+      ja: 視覚障害者対応の案内板
+      en: Information board for visually impaired people
+    description:
+      ja: "仕様の列名: v_iBoard"
+      en: 'Column name in the specification: v_iBoard'
   - name: has_captions
-    title: 字幕
-    description: "仕様の列名: v_captions"
+    title:
+      ja: 字幕
+      en: Caption
+    description:
+      ja: "仕様の列名: v_captions"
+      en: 'Column name in the specification: v_captions'
   - name: has_parking
-    title: 駐車場
-    description: "仕様の列名: p_parking"
+    title:
+      ja: 駐車場
+      en: Parking lot
+    description:
+      ja: "仕様の列名: p_parking"
+      en: 'Column name in the specification: p_parking'
   - name: has_wheelchair_parking
-    title: 車椅子使用者用駐車施設
-    description: "仕様の列名: p_pWheelch"
+    title:
+      ja: 車椅子使用者用駐車施設
+      en: Wheelchair-accessible parking
+    description:
+      ja: "仕様の列名: p_pWheelch"
+      en: 'Column name in the specification: p_pWheelch'
   - name: has_priority_parking
-    title: 優先駐車区画
-    description: "仕様の列名: p_pParking"
+    title:
+      ja: 優先駐車区画
+      en: Priority parking space
+    description:
+      ja: "仕様の列名: p_pParking"
+      en: 'Column name in the specification: p_pParking'
   - name: has_bicycle_parking
-    title: 自転車等駐車場
-    description: "仕様の列名: p_bParking"
+    title:
+      ja: 自転車等駐車場
+      en: Bicycle and similar parking lot
+    description:
+      ja: "仕様の列名: p_bParking"
+      en: 'Column name in the specification: p_bParking'
   - name: has_baby_lounge
-    title: ベビー休憩室
-    description: "仕様の列名: b_bLounge"
+    title:
+      ja: ベビー休憩室
+      en: Baby care room
+    description:
+      ja: "仕様の列名: b_bLounge"
+      en: 'Column name in the specification: b_bLounge'
   - name: has_diaper_changing_table
-    title: おむつ交換台
-    description: "仕様の列名: b_dTable"
+    title:
+      ja: おむつ交換台
+      en: Diaper changing table
+    description:
+      ja: "仕様の列名: b_dTable"
+      en: 'Column name in the specification: b_dTable'
   - name: is_food_allowed
-    title: 飲食の可否
-    description: "true が可。仕様の列名: fAllowed"
+    title:
+      ja: 飲食の可否
+      en: Whether eating and drinking are allowed
+    description:
+      ja: "true が可。仕様の列名: fAllowed"
+      en: 'true means allowed. Column name in the specification: fAllowed'
   - name: has_wheelchair_accessible_entrance
-    title: 車椅子使用者対応出入口
-    description: "仕様の列名: e_wAEntran"
+    title:
+      ja: 車椅子使用者対応出入口
+      en: Wheelchair-accessible entrance
+    description:
+      ja: "仕様の列名: e_wAEntran"
+      en: 'Column name in the specification: e_wAEntran'
   - name: is_designated_emergency_evacuation_site
-    title: 指定緊急避難場所
-    description: "true が指定あり。仕様の列名: d_dEShelte"
+    title:
+      ja: 指定緊急避難場所
+      en: Designated emergency evacuation site
+    description:
+      ja: "true が指定あり。仕様の列名: d_dEShelte"
+      en: 'true means designated. Column name in the specification: d_dEShelte'
   - name: is_designated_evacuation_shelter
-    title: 指定避難所
-    description: "true が指定あり。仕様の列名: d_dShelter"
+    title:
+      ja: 指定避難所
+      en: Designated evacuation shelter
+    description:
+      ja: "true が指定あり。仕様の列名: d_dShelter"
+      en: 'true means designated. Column name in the specification: d_dShelter'
   - name: is_welfare_evacuation_shelter
-    title: 福祉避難所
-    description: "true が指定あり。仕様の列名: d_wShelter"
+    title:
+      ja: 福祉避難所
+      en: Welfare evacuation shelter
+    description:
+      ja: "true が指定あり。仕様の列名: d_wShelter"
+      en: 'true means designated. Column name in the specification: d_wShelter'
   - name: is_temporary_stay_facility
-    title: 帰宅困難者一時滞在施設
-    description: "true が指定あり。仕様の列名: d_tSFacili"
+    title:
+      ja: 帰宅困難者一時滞在施設
+      en: Temporary shelter for stranded commuters
+    description:
+      ja: "true が指定あり。仕様の列名: d_tSFacili"
+      en: 'true means designated. Column name in the specification: d_tSFacili'
   - name: district_name
-    title: 地区名
-    description: "施設の所在地区名。仕様の列名: d_areaName"
+    title:
+      ja: 地区名
+      en: District name
+    description:
+      ja: "施設の所在地区名。仕様の列名: d_areaName"
+      en: 'Name of the district where the facility is located. Column name in the specification: d_areaName'
   - name: is_flood_damage_supported
-    title: 風水害への対応
-    description: "true が可。仕様の列名: d_sFDSuppo"
+    title:
+      ja: 風水害への対応
+      en: Response to wind and flood damage
+    description:
+      ja: "true が可。仕様の列名: d_sFDSuppo"
+      en: 'true means allowed. Column name in the specification: d_sFDSuppo'
   - name: created_at
-    title: データの作成日時
-    description: "仕様の列名: createdAt"
+    title:
+      ja: データの作成日時
+      en: Data creation date and time
+    description:
+      ja: "仕様の列名: createdAt"
+      en: 'Column name in the specification: createdAt'
   - name: updated_at
-    title: データの変更日時
-    description: "仕様の列名: updatedAt"
+    title:
+      ja: データの変更日時
+      en: Data change date and time
+    description:
+      ja: "仕様の列名: updatedAt"
+      en: 'Column name in the specification: updatedAt'
   - name: deleted_at
-    title: データの削除日時
-    description: "仕様の列名: deletedAt"
+    title:
+      ja: データの削除日時
+      en: Data deletion date and time
+    description:
+      ja: "仕様の列名: deletedAt"
+      en: 'Column name in the specification: deletedAt'
   - name: has_male_wheelchair_accessible_toilet
-    title: 男性トイレの車椅子使用者用トイレ
-    description: "仕様の列名: tm_wheelch"
+    title:
+      ja: 男性トイレの車椅子使用者用トイレ
+      en: Wheelchair-accessible toilet in men's toilet
+    description:
+      ja: "仕様の列名: tm_wheelch"
+      en: 'Column name in the specification: tm_wheelch'
   - name: has_male_ostomate_toilet
-    title: 男性トイレのオストメイト用設備
-    description: "仕様の列名: tm_ostomat"
+    title:
+      ja: 男性トイレのオストメイト用設備
+      en: Ostomate facilities in men's toilet
+    description:
+      ja: "仕様の列名: tm_ostomat"
+      en: 'Column name in the specification: tm_ostomat'
   - name: has_male_diaper_changing_table
-    title: 男性トイレの乳幼児用おむつ交換台
-    description: "仕様の列名: tm_dTable"
+    title:
+      ja: 男性トイレの乳幼児用おむつ交換台
+      en: Baby diaper changing table in men's toilet
+    description:
+      ja: "仕様の列名: tm_dTable"
+      en: 'Column name in the specification: tm_dTable'
   - name: has_male_baby_chair
-    title: 男性トイレの乳幼児用椅子
-    description: "仕様の列名: tm_bChair"
+    title:
+      ja: 男性トイレの乳幼児用椅子
+      en: Infant chair in men's toilet
+    description:
+      ja: "仕様の列名: tm_bChair"
+      en: 'Column name in the specification: tm_bChair'
   - name: has_female_wheelchair_accessible_toilet
-    title: 女性トイレの車椅子使用者用トイレ
-    description: "仕様の列名: tf_wheelch"
+    title:
+      ja: 女性トイレの車椅子使用者用トイレ
+      en: Wheelchair-accessible toilet in women's toilet
+    description:
+      ja: "仕様の列名: tf_wheelch"
+      en: 'Column name in the specification: tf_wheelch'
   - name: has_female_ostomate_toilet
-    title: 女性トイレのオストメイト用設備
-    description: "仕様の列名: tf_ostomat"
+    title:
+      ja: 女性トイレのオストメイト用設備
+      en: Ostomate facilities in women's toilet
+    description:
+      ja: "仕様の列名: tf_ostomat"
+      en: 'Column name in the specification: tf_ostomat'
   - name: has_female_diaper_changing_table
-    title: 女性トイレの乳幼児用おむつ交換台
-    description: "仕様の列名: tf_dTable"
+    title:
+      ja: 女性トイレの乳幼児用おむつ交換台
+      en: Baby diaper changing table in women's toilet
+    description:
+      ja: "仕様の列名: tf_dTable"
+      en: 'Column name in the specification: tf_dTable'
   - name: has_female_baby_chair
-    title: 女性トイレの乳幼児用椅子
-    description: "仕様の列名: tf_bChair"
+    title:
+      ja: 女性トイレの乳幼児用椅子
+      en: Infant chair in women's toilet
+    description:
+      ja: "仕様の列名: tf_bChair"
+      en: 'Column name in the specification: tf_bChair'
   - name: has_unisex_wheelchair_accessible_toilet
-    title: 男女共用トイレの車椅子使用者用トイレ
-    description: "仕様の列名: tu_wheelch"
+    title:
+      ja: 男女共用トイレの車椅子使用者用トイレ
+      en: Wheelchair-accessible toilet in all-gender toilet
+    description:
+      ja: "仕様の列名: tu_wheelch"
+      en: 'Column name in the specification: tu_wheelch'
   - name: has_unisex_ostomate_toilet
-    title: 男女共用トイレのオストメイト用設備
-    description: "仕様の列名: tu_ostomat"
+    title:
+      ja: 男女共用トイレのオストメイト用設備
+      en: Ostomate facilities in all-gender toilet
+    description:
+      ja: "仕様の列名: tu_ostomat"
+      en: 'Column name in the specification: tu_ostomat'
   - name: has_unisex_large_bed
-    title: 男女共用トイレの大型ベッド
-    description: "仕様の列名: tu_lBed"
+    title:
+      ja: 男女共用トイレの大型ベッド
+      en: Large bed in all-gender toilet
+    description:
+      ja: "仕様の列名: tu_lBed"
+      en: 'Column name in the specification: tu_lBed'
   - name: has_unisex_diaper_changing_table
-    title: 男女共用トイレの乳幼児用おむつ交換台
-    description: "仕様の列名: tu_dTable"
+    title:
+      ja: 男女共用トイレの乳幼児用おむつ交換台
+      en: Baby diaper changing table in all-gender toilet
+    description:
+      ja: "仕様の列名: tu_dTable"
+      en: 'Column name in the specification: tu_dTable'
   - name: has_unisex_baby_chair
-    title: 男女共用トイレの乳幼児用椅子
-    description: "仕様の列名: tu_bChair"
+    title:
+      ja: 男女共用トイレの乳幼児用椅子
+      en: Infant chair in all-gender toilet
+    description:
+      ja: "仕様の列名: tu_bChair"
+      en: 'Column name in the specification: tu_bChair'
   - name: has_toilet_voice_guidance
-    title: トイレの音声による案内（トイレ外）
-    description: "仕様の列名: t_vGuide"
+    title:
+      ja: トイレの音声による案内（トイレ外）
+      en: Voice guidance for toilet (outside the toilet)
+    description:
+      ja: "仕様の列名: t_vGuide"
+      en: 'Column name in the specification: t_vGuide'
   - name: geometry
-    title: ジオメトリ
-    description: "施設の位置（経緯度）"
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: "施設の位置（経緯度）"
+      en: Facility location (longitude and latitude)
   - name: source_url
-    title: 取得元ファイルの URL
-    description: "この行を取り込んだファイルの URL"
+    title:
+      ja: 取得元ファイルの URL
+      en: URL of the source file
+    description:
+      ja: "この行を取り込んだファイルの URL"
+      en: URL of the file from which this row was imported
   - name: source_sha256
-    title: 取得元ファイルの sha256
-    description: "source_files.sha256 を指す"
+    title:
+      ja: 取得元ファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: "source_files.sha256 を指す"
+      en: Refers to source_files.sha256
