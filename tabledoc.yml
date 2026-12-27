@@ -17,18 +17,32 @@ description:
 
     Source: Created by processing the open data site of the Pedestrian Space Navigation Data Platform, MLIT (https://ckan.hokonavi.go.jp/).
 topics:
-  - 歩行空間ネットワーク
-  - ほこナビ
-  - バリアフリー
-  - 歩行者
-  - 車椅子
-  - 経路
-  - 勾配
-  - 段差
-  - トイレ
-  - エレベーター
-  - 移動支援
-  - 国土交通省
+  ja:
+    - 歩行空間ネットワーク
+    - ほこナビ
+    - バリアフリー
+    - 歩行者
+    - 車椅子
+    - 経路
+    - 勾配
+    - 段差
+    - トイレ
+    - エレベーター
+    - 移動支援
+    - 国土交通省
+  en:
+    - pedestrian networks
+    - Hokonavi
+    - accessibility
+    - pedestrians
+    - wheelchairs
+    - tracks
+    - gradient
+    - steps and curbs
+    - toilets
+    - elevators
+    - mobility support
+    - Ministry of Land, Infrastructure, Transport and Tourism
 language: ja
 licenses:
   - JP-PDL-1.0
