@@ -1,12 +1,13 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: facilities.nursing_rooms
 title:
-  ja: 車椅子使用者用駐車施設
-  en: Wheelchair-accessible parking
+  ja: 乳幼児用施設
+  en: Nursing rooms
 description:
   ja: |-
-    車椅子使用者用の駐車施設です。1 行が 1 か所です。施設（facilities）に facility_id で結び付きます。
+    授乳室・おむつ交換のための施設です。1 行が 1 か所です。施設（facilities）に facility_id で結び付きます。
   en: |-
-    Parking for wheelchair users. Each row is one location. It links to facilities by facility_id.
+    Nursing rooms and diaper changing facilities. Each row is one location. It links to facilities by facility_id.
 primary_key: [equipment_id]
 sources: [catalog, facility_spec]
 licenses:
@@ -49,41 +50,55 @@ columns:
     title:
       ja: 階数
       en: Number of floors
-  - name: wheelchair_spaces
+  - name: has_nursing_space
     title:
-      ja: 車椅子使用者用駐車施設の数
-      en: Number of wheelchair-accessible parking spaces
+      ja: 授乳・搾乳のためのスペース
+      en: Space for breastfeeding and breast pumping
     description:
-      ja: "仕様の列名: ps_wheelch"
-      en: 'Column name in the specification: ps_wheelch'
-  - name: has_parking_system
+      ja: "仕様の列名: b_nSpace"
+      en: 'Column name in the specification: b_nSpace'
+  - name: has_diaper_changing_table
     title:
-      ja: 駐車場の精算システム
-      en: Parking payment system
+      ja: おむつ交換台
+      en: Diaper changing table
     description:
-      ja: "仕様の列名: p_pSystem"
-      en: 'Column name in the specification: p_pSystem'
-  - name: has_side_boarding_space
+      ja: "仕様の列名: b_dTable"
+      en: 'Column name in the specification: b_dTable'
+  - name: nursing_space_count
     title:
-      ja: 側部乗降用スペース
-      en: Side boarding and alighting space
+      ja: 授乳・搾乳スペースの数
+      en: Number of breastfeeding and breast pumping spaces
     description:
-      ja: "仕様の列名: pe_sSpace"
-      en: 'Column name in the specification: pe_sSpace'
-  - name: has_rear_boarding_space
+      ja: "仕様の列名: b_nSCount"
+      en: 'Column name in the specification: b_nSCount'
+  - name: diaper_changing_table_count
     title:
-      ja: 後部乗降用スペース
-      en: Rear boarding space
+      ja: おむつ交換台の数
+      en: Number of diaper changing tables
     description:
-      ja: "仕様の列名: pe_rSpace"
-      en: 'Column name in the specification: pe_rSpace'
-  - name: has_roof
+      ja: "仕様の列名: b_dTCount"
+      en: 'Column name in the specification: b_dTCount'
+  - name: has_water_heater
     title:
-      ja: 屋根・庇
-      en: Roof and eaves
+      ja: 給湯設備
+      en: Hot water supply equipment
     description:
-      ja: "仕様の列名: pe_roof"
-      en: 'Column name in the specification: pe_roof'
+      ja: "仕様の列名: b_wHeater"
+      en: 'Column name in the specification: b_wHeater'
+  - name: has_sink
+    title:
+      ja: シンク
+      en: Sink
+    description:
+      ja: "仕様の列名: b_sink"
+      en: 'Column name in the specification: b_sink'
+  - name: has_diaper_trash_can
+    title:
+      ja: おむつ用ごみ箱
+      en: Diaper disposal bin
+    description:
+      ja: "仕様の列名: b_dTCan"
+      en: 'Column name in the specification: b_dTCan'
   - name: created_at
     title:
       ja: データの作成日時

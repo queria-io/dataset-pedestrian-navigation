@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: network.source_files
 title:
   ja: 元のファイル
   en: Source files
@@ -13,7 +14,7 @@ description:
 
     - source_sha256 in each table refers to sha256 in this table
     - The files themselves are not stored. You can download them from source_url
-primary_key: [area_id, role, file]
+primary_key: [area_id, role]
 sources: [catalog]
 columns:
   - name: area_id
@@ -28,8 +29,8 @@ columns:
       ja: 役割
       en: Role
     description:
-      ja: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の CSV の ZIP）・photo_images（写真の画像の ZIP）"
-      en: link, node (pedestrian space network), facility_data (ZIP of barrier-free facility CSV), photo_images (ZIP of photo images)
+      ja: "link・node（歩行空間ネットワーク）、facility_data（バリアフリー施設の ZIP）"
+      en: link, node (pedestrian space network), facility_data (ZIP of barrier-free facilities)
   - name: file
     title:
       ja: ファイル名
