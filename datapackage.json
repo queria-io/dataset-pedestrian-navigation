@@ -1,0 +1,88 @@
+{
+  "name": "pedestrian_navigation",
+  "title": {
+    "ja": "歩行空間ナビゲーション（歩行空間ネットワーク・バリアフリー施設）",
+    "en": "Pedestrian Navigation (Walking Space Network and Barrier-Free Facilities)"
+  },
+  "description": {
+    "ja": "国土交通省の歩行空間ナビゲーションデータプラットフォーム（ほこナビ）のオープンデータサイトで公開されている、歩行空間ネットワークデータとバリアフリー施設データです。\n\n歩行者の通り道をノードとリンクで表し、幅員・勾配・段差などの属性を持つ歩行空間ネットワーク（network、28 地域）と、エレベーター・トイレなどの設備を持つバリアフリー施設（facilities）を収録しています。毎月、取得し直します。\n\n出典：国土交通省 歩行空間ナビゲーションデータプラットフォーム オープンデータサイト（https://ckan.hokonavi.go.jp/）を加工して作成。",
+    "en": "The walking space network data and barrier-free facility data published on the open data site of the Pedestrian Space Navigation Data Platform (Hokonavi) of the Ministry of Land, Infrastructure, Transport and Tourism.\n\nIt holds the walking space network (network, 28 areas), which represents pedestrian routes as nodes and links with attributes such as width, slope and steps, and barrier-free facilities (facilities) with equipment such as elevators and toilets. The data is retrieved again every month.\n\nSource: Created by processing the open data site of the Pedestrian Space Navigation Data Platform, MLIT (https://ckan.hokonavi.go.jp/)."
+  },
+  "topics": {
+    "ja": [
+      "歩行空間ネットワーク",
+      "ほこナビ",
+      "バリアフリー",
+      "歩行者",
+      "車椅子",
+      "経路",
+      "勾配",
+      "段差",
+      "トイレ",
+      "エレベーター",
+      "移動支援",
+      "国土交通省"
+    ],
+    "en": [
+      "pedestrian networks",
+      "Hokonavi",
+      "accessibility",
+      "pedestrians",
+      "wheelchairs",
+      "tracks",
+      "gradient",
+      "steps and curbs",
+      "toilets",
+      "elevators",
+      "mobility support",
+      "Ministry of Land, Infrastructure, Transport and Tourism"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "JP-PDL-1.0"
+  ],
+  "sources": [
+    {
+      "id": "catalog",
+      "title": "歩行空間ナビゲーションデータプラットフォーム オープンデータサイト",
+      "url": "https://ckan.hokonavi.go.jp/"
+    },
+    {
+      "id": "terms",
+      "title": "歩行空間ナビゲーションデータプラットフォーム オープンデータサイト 利用規約",
+      "url": "https://www.hokonavi.go.jp/terms/"
+    },
+    {
+      "id": "network_spec",
+      "title": "歩行空間ネットワークデータ整備仕様（2024年7月）",
+      "url": "https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_tk_000056.html"
+    },
+    {
+      "id": "facility_spec",
+      "title": "バリアフリー施設等データ整備仕様",
+      "url": "https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_tk_000056.html"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mlit",
+      "title": "国土交通省",
+      "url": "https://www.mlit.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b116-3ae9-71fe-88d0-9d9815ddb6ce",
+  "repository": "https://github.com/queria-io/dataset-pedestrian-navigation",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

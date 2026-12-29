@@ -20,10 +20,10 @@ scripts/build.sh   # fdl checkout → python main.py → fdl commit
 uv run python -m pytest -q tests_py                    # 写真の取得と欠落検知を確認
 uv run python -c "import main; main.download_all()"   # data/ に取得
 uv run dbt build --profiles-dir ci                      # テーブルを作り、tests/ を流す
-uv run --with tabledoc==0.10.0 tabledoc validate --strict
+uv run --no-project --with pyyaml --with jsonschema python shared/scripts/check_fdl.py .
 ```
 
-列の名前と説明は `models/*/mart/*.tabledoc.yml` にあります。仕様の列名との対応は各列の説明に書きます。
+列の名前と説明は `models/*/mart/*.fdl.yml` にあります。仕様の列名との対応は各列の説明に書きます。
 
 画像 ZIP を取得できない場合や、CSV の `image_path` に対応する画像がない場合はビルドが失敗します。外部 URL だけの写真は対象外です。
 
